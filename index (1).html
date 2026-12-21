@@ -331,6 +331,7 @@ input,select,button{font:inherit;color:inherit}
   <div class="amsum" id="amsum"></div>
   <div class="amwrap"><table id="amtab"></table></div>
   <div class="toast" id="amtoast" style="margin-top:8px"></div>
+  <div class="amcl"><button type="button" class="btn" id="amClose">Cerrar tabla de amortización</button></div>
 </div></section>
 
 <style>
@@ -643,6 +644,7 @@ $('dlg').addEventListener('click',e=>{const ct=e.target.closest('[data-cot]');if
 $('dlg').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const k=b.dataset.del;UP[k].splice(+b.dataset.j,1);if(!UP[k].length)delete UP[k];refreshDocs();$('dtoast').textContent='Archivo quitado.'});
 function refreshDocs(){const o=$('dbody').querySelector('.dck');if(!o)return;const t=document.createElement('div');t.innerHTML=docsHtml();o.replaceWith(t.firstElementChild);const {d,r}=optInfo($('dlg').dataset.id);if(r){dlgText=solicitudTxt(d,r);const pr=$('dbody').querySelector('.sol pre');if(pr)pr.textContent=dlgText}}
 
+function closeAm(){const b=$('amb').value;$('amort').hidden=true;const r=document.querySelector('.rank [data-b="'+b+'"]');(r&&r.closest('.row')||document.querySelector('.rank')||document.body).scrollIntoView({behavior:'smooth',block:'start'})}
 function openAm(id){$('amb').value=id;$('amp').value=String(plazo);$('amort').hidden=false;amort();$('amort').scrollIntoView({behavior:'smooth',block:'start'})}
 function table(){
  $('ptab').innerHTML=`<thead><tr><th>Banco</th><th>Tasa 20 años %</th><th>Tasa 15 años %</th><th>Tasa 10 años %</th><th>Tasa 5 años %</th><th>Apertura %</th><th>Vida ‰</th><th>Daños ‰</th><th>Admin. $</th><th>Nota</th><th>Promo comisión apertura</th><th>Promo avalúo</th><th>Mostrar banco</th></tr></thead><tbody>`+
@@ -685,7 +687,7 @@ let OVR=null;
 const OVK={t:'t',a:'ap',v:'v',d:'d',m:'adm'},OVKR={t:'t',ap:'a',v:'v',d:'d',adm:'m'};
 function ovEnc(){const out=[];B.forEach((x,i)=>{const r=REF[i];if(!r)return;Object.keys(OVKR).forEach(k=>{if(JSON.stringify(x[k])!==JSON.stringify(r[k])){const v=Array.isArray(x[k])?x[k].map(n=>String(n).replace('.','p')).join('x'):String(x[k]).replace('.','p');out.push(i.toString(36)+'y'+OVKR[k]+'y'+v)}})});return out.join('z')}
 function ovDec(str){const o=[];(str||'').split('z').forEach(e=>{const [i,k,v]=e.split('y');const key=OVK[k];if(!key||v===undefined)return;const num=t=>parseFloat(String(t).replace('p','.'));o.push([parseInt(i,36),key,key==='t'?v.split('x').map(num):num(v)])});return o}
-const LIGA_W='';
+const LIGA_W='https://throbbing-fog-4442top10.cdts79.workers.dev/';
 function ligaU(h){let n=0;for(const c of h)n=(n*31+c.charCodeAt(0))>>>0;return LIGA_W?LIGA_W+'?s='+n.toString(36)+'&d='+h:LIGA+'?s='+n.toString(36)+'#'+h}
 function loadHash(){let h='';try{h=location.hash.slice(1)}catch(e){}const m=/^e-([0-9]{3}[0-9a-z])-([0-9a-z-]+)(?:~([0-9a-z]+))?$/.exec(h);if(!m)return false;OVR=m[3]?ovDec(m[3]):null;const a=m[1],p=m[2].split('-').map(x=>parseInt(x,36)||0);if(p.length<8)return false;
  const t=TP[+a[0]],pr=PRV[+a[1]],o=ORV[+a[2]],pl=parseInt(a[3],36);if(t)tipo=t;if(pr)prod=pr;if(o)orden=o;if(PL.includes(pl))plazo=pl;
@@ -911,5 +913,7 @@ html[data-ver=guia]:not(.prop) #frm .derived{padding-top:8px;gap:4px 22px}
 <style>@media (min-width:761px){html.prop:not([data-ver=guia]) #tlSec .wrap{padding-left:67px!important;padding-right:67px!important}}</style>
 <style>html[data-ver=inmo] .blogo .lgh,html[data-ver=inmo] .asrph .lgh{display:block}html[data-ver=inmo] .blogo .lgt,html[data-ver=inmo] .asrph .lgt{display:none}</style>
 <style>@media (max-width:760px){html[data-ver=inmo] .blogo .lgh,html[data-ver=inmo] .asrph .lgh{font-size:9.5px;line-height:1.25;padding:0 4px}}</style>
+<style>.amcl{display:flex;justify-content:center;margin-top:16px}.amcl .btn{min-width:240px}</style>
+<script>document.getElementById('amClose').addEventListener('click',()=>closeAm())</script>
 </body>
 </html>
