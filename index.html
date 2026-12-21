@@ -545,7 +545,7 @@ function calc(){
 function ingT(){return 'bruto'}
 function render(){ {const l=$('ingLbl');if(l)l.textContent=`Ingreso ${ingT()} mensual (MXN)`;}
  const d=calc(),ALL=d.rows,R0=ALL.filter(r=>r.engOk),R=R0.length?R0:ALL,best=R[0],maxC=R.reduce((a,r)=>r.max>a.max?r:a,R[0]);
- $('der').innerHTML=(()=>{const n=$('cliente').value.trim().split(/\s+/)[0];return `<span class="hola">El mejor crédito según tu perfil:</span>`})()+`<span class="line vinm">Valor del inmueble <b class="num">${mx(d.valor)}</b></span><span class="credit">${d.infM||d.subM?'Monto de crédito del banco':'Monto de crédito'}<b class="num">${mx(d.M)}</b></span>${d.infM?`<span class="line">Crédito Infonavit <b class="num">${mx(d.infM)}</b></span>`:''}${d.subM?`<span class="line">Saldo subcuenta de vivienda <b class="num">${mx(d.subM)}</b></span>`:''}<span>Enganche <b class="num">${pct(d.eng,1)}</b></span><span>Aforo <b class="num">${pct(100-d.eng,1)}</b></span>${d.ingreso?`<span>Ingreso considerado <b class="num">${mx(d.ingreso)}</b>${d.pg<100?` <span class="mute">(${d.pg}% del bruto)</span>`:''}</span><span class="line">Capacidad de endeudamiento máxima <b class="num">${mx(d.cap)}</b></span><span class="line">Crédito máximo preautorizado <b class="num">${mx(maxC.max)}</b> ${maxC.lim?`<span class="mute">(Topado al ${maxC.af}% de aforo)</span>`:''}</span>`:''}`;
+ $('der').innerHTML=(()=>{const n=$('cliente').value.trim().split(/\s+/)[0];return `<span class="hola">${n?`<span class="holan">${esc(n.charAt(0).toUpperCase()+n.slice(1))}, el</span><span class="holae">El</span>`:'El'} mejor crédito según tu perfil:</span>`})()+`<div class="dbox"><span class="line vinm">Valor del inmueble <b class="num">${mx(d.valor)}</b></span><span class="credit">${d.infM||d.subM?'Monto de crédito del banco':'Monto de crédito'}<b class="num">${mx(d.M)}</b></span>${d.infM?`<span class="line">Crédito Infonavit <b class="num">${mx(d.infM)}</b></span>`:''}${d.subM?`<span class="line">Saldo subcuenta de vivienda <b class="num">${mx(d.subM)}</b></span>`:''}<span>Enganche <b class="num">${pct(d.eng,1)}</b></span><span>Aforo <b class="num">${pct(100-d.eng,1)}</b></span></div>${d.ingreso?`<span>Ingreso considerado <b class="num">${mx(d.ingreso)}</b>${d.pg<100?` <span class="mute">(${d.pg}% del bruto)</span>`:''}</span><span class="line">Capacidad de endeudamiento máxima <b class="num">${mx(d.cap)}</b></span><span class="line">Crédito máximo preautorizado <b class="num">${mx(maxC.max)}</b> ${maxC.lim?`<span class="mute">(Topado al ${maxC.af}% de aforo)</span>`:''}</span>`:''}`;
  $('giroBox').hidden=tipo==='empleado';$('infBox').hidden=$('subBox').hidden=!(tipo==='empleado'&&prod==='cofi');$('prodBox').hidden=tipo!=='empleado';
  document.querySelectorAll('#prod button').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===prod));
  $('docs').innerHTML=`<b>${TIPOS[tipo].n}:</b> ${TIPOS[tipo].d}`;
@@ -944,5 +944,18 @@ html[data-ver=guia]:not(.prop) #frm .derived{padding-top:8px;gap:4px 22px}
 <script>(()=>{const d=document.getElementById('privAv');const f=()=>{if(innerWidth>760)d.open=true};f();addEventListener('resize',f)})()</script>
 <script>function privUI(){const r=document.getElementById('pvResp'),m=document.getElementById('pvMail');if(!r)return;if(document.documentElement.dataset.ver==='inmo'){const n=(typeof inmoName==='function'&&inmoName())||'';r.textContent=(n||'La inmobiliaria que te compartió esta simulación')+',';const ml=(typeof bget==='function'&&(bget('simEmpMail')||bget('simAsrMail')))||'';m.textContent=ml||'el correo de la inmobiliaria'}else{r.textContent='[Nombre o razón social del responsable], con domicilio en [domicilio],';m.textContent='[correo de contacto]'}}
 privUI();new MutationObserver(privUI).observe(document.documentElement,{attributes:true,attributeFilter:['data-ver','class']})</script>
+<style>
+.dbox{display:contents}.holan{display:none}
+@media (min-width:761px){
+.holan{display:inline}.holae{display:none}
+.dbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;flex-basis:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:2px 0 6px}
+.dbox>span{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--mute)}
+.dbox>span b{font-size:18px;color:var(--ink)}
+.dbox .vinm{margin:0;grid-column:1/-1;flex-direction:row;align-items:baseline;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.dbox .credit{grid-column:1/2;font-size:13px}
+.dbox .credit b{font-size:24px}
+.dbox .line:not(.vinm){grid-column:1/-1;flex-direction:row;gap:8px;align-items:baseline}
+}
+</style>
 </body>
 </html>
