@@ -939,7 +939,7 @@ html[data-ver=guia]:not(.prop) #frm .derived{padding-top:8px;gap:4px 22px}
 .priv .privmas{color:var(--acc);font-weight:500}.priv[open] .privmas{display:none}
 .priv p{margin:6px 0 0}
 @media (min-width:761px){.priv summary{cursor:default;pointer-events:none}.priv .privmas{display:none}}
-@media (max-width:760px){#rv.verdict:not(.no){display:none!important}}
+
 </style>
 <script>(()=>{const d=document.getElementById('privAv');const f=()=>{if(innerWidth>760)d.open=true};f();addEventListener('resize',f)})()</script>
 <script>function privUI(){const r=document.getElementById('pvResp'),m=document.getElementById('pvMail');if(!r)return;if(document.documentElement.dataset.ver==='inmo'){const n=(typeof inmoName==='function'&&inmoName())||'';r.textContent=(n||'La inmobiliaria que te compartió esta simulación')+',';const ml=(typeof bget==='function'&&(bget('simEmpMail')||bget('simAsrMail')))||'';m.textContent=ml||'el correo de la inmobiliaria'}else{r.textContent='[Nombre o razón social del responsable], con domicilio en [domicilio],';m.textContent='[correo de contacto]'}}
@@ -960,5 +960,18 @@ privUI();new MutationObserver(privUI).observe(document.documentElement,{attribut
 <style>.dcap{display:none!important}@media (min-width:761px){.dgrid .daf{display:none!important}.dgrid .dcap{display:flex!important}.dcapl{display:none!important}.dgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}.dgrid{container-type:inline-size}.dgrid>span{padding:12px 8px 12px 10px!important;font-size:min(13px,2.6cqi)!important}.dgrid>span b,.dgrid .credit b{font-size:min(16px,3.1cqi)!important}.dgrid{gap:8px!important}}</style>
 <style>@media (min-width:761px){.dingl,.dmaxl{display:none!important}}</style>
 <style>@media (min-width:761px){html.cmp #rv{padding:8px 12px;font-size:13px;line-height:1.4}html.cmp .read{gap:8px!important;padding-top:18px!important;padding-bottom:18px!important}html.cmp .read .big{font-size:52px}html.cmp .rxb{padding:8px 12px}}</style>
+<style>
+@media (max-width:760px){
+.holan{display:inline}.holae{display:none}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex-basis:100%;margin:2px 0 6px}
+.dgrid>span{display:flex;flex-direction:column;justify-content:space-between;gap:4px;font-size:13px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0;margin:0}
+.dgrid>span b,.dgrid .credit b{font-size:18px;color:var(--ink);white-space:nowrap;display:block;letter-spacing:0}
+.dgrid .line:not(.vinm){grid-column:1/-1}
+.dgrid .daf{display:none!important}.dgrid .dcap{display:flex!important}
+.dcapl,.dingl,.dmaxl{display:none!important}
+.dgrid .credit{font-size:13px!important}
+}
+@media (min-width:761px){html.prop .top{row-gap:10px!important}}
+</style>
 </body>
 </html>
