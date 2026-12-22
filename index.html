@@ -996,10 +996,9 @@ html[data-ver=guia]:not(.prop) #frm .derived{padding-top:8px;gap:4px 22px}
 .priv summary{cursor:pointer;list-style:none}.priv summary::-webkit-details-marker{display:none}
 .priv .privmas{color:var(--acc);font-weight:500}.priv[open] .privmas{display:none}
 .priv p{margin:6px 0 0}
-@media (min-width:761px){.priv summary{cursor:default;pointer-events:none}.priv .privmas{display:none}}
 
 </style>
-<script>(()=>{const d=document.getElementById('privAv');const f=()=>{if(innerWidth>760)d.open=true};f();addEventListener('resize',f)})()</script>
+<script>(()=>{const d=document.getElementById('privAv');d.addEventListener('toggle',()=>{if(d.open)setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'end'}),30)})})()</script>
 <script>function privUI(){const r=document.getElementById('pvResp'),m=document.getElementById('pvMail');if(!r)return;if(document.documentElement.dataset.ver==='inmo'){const n=(typeof inmoName==='function'&&inmoName())||'';r.textContent=(n||'La inmobiliaria que te compartió esta simulación')+',';const ml=(typeof bget==='function'&&(bget('simEmpMail')||bget('simAsrMail')))||'';m.textContent=ml||'el correo de la inmobiliaria'}else{r.textContent='[Nombre o razón social del responsable], con domicilio en [domicilio],';m.textContent='[correo de contacto]'}}
 privUI();new MutationObserver(privUI).observe(document.documentElement,{attributes:true,attributeFilter:['data-ver','class']})</script>
 <style>
