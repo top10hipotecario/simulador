@@ -556,7 +556,7 @@ function render(){ {const l=$('ingLbl');if(l)l.textContent=`Ingreso ${ingT()} me
  else if(d.ingreso){v.hidden=false;v.className='verdict'+(nOk?'':' no');
   const bestOk=R.filter(r=>r.ok).sort((a,b)=>b.max-a.max)[0]||best;
   const engMin=100-Math.max(...ALL.map(r=>r.af)),engNote=ALL.some(r=>!r.engOk)?(ALL.every(r=>!r.engOk)?` Enganche mínimo: ${mx(d.valor*engMin/100)} (${engMin}%).`:` ${ALL.filter(r=>!r.engOk).map(r=>r.n).join(', ')} requiere enganche mínimo de ${mx(d.valor*(100-Math.min(...ALL.filter(r=>!r.engOk).map(r=>r.af)))/100)} (${100-Math.min(...ALL.filter(r=>!r.engOk).map(r=>r.af))}%).`):'';
-  v.innerHTML=(nOk?`Capacidad máxima de crédito: <b>${mx(bestOk.max)}</b>${bestOk.lim?` <span style="opacity:.7">(Topado al ${bestOk.af}% de aforo)</span>`:''}`:R.every(r=>!r.engOk)?`El enganche de ${mx(d.valor-d.M)} (${pct(d.eng,1)}) no alcanza el mínimo de ningún banco.`:`Con ${ingTxt} no alcanza en ninguna opción. Ingreso ${ingT()} necesario: ${mx(Math.min(...R.map(r=>r.ing))*f)}, o un crédito máximo de ${mx(Math.max(...R.map(r=>r.max)))}.`)+engNote}
+  v.innerHTML=(nOk?`Capacidad máxima de crédito: <b>${mx(bestOk.max)}</b>${bestOk.lim?` <span style="opacity:.7">(Topado al ${bestOk.af}% de aforo)</span>`:` <span style="opacity:.7">(Tope: ${bestOk.af}% de aforo)</span>`}`:R.every(r=>!r.engOk)?`El enganche de ${mx(d.valor-d.M)} (${pct(d.eng,1)}) no alcanza el mínimo de ningún banco.`:`Con ${ingTxt} no alcanza en ninguna opción. Ingreso ${ingT()} necesario: ${mx(Math.min(...R.map(r=>r.ing))*f)}, o un crédito máximo de ${mx(Math.max(...R.map(r=>r.max)))}.`)+engNote}
  else v.hidden=true;
  $('rk').textContent=(orden==='pago'?'Más barato por pago mensual':orden==='cat'?'CAT más bajo':'Tasa más baja')+' · '+plazo+' años';
  $('rb').textContent=best.n;
@@ -603,7 +603,7 @@ let dlgText='';
 function openDlg(a,id){const {d,r,ref}=optInfo(id);if(!r)return;const c=$('cliente').value.trim();let h='',acts='';
  if(a==='info'){$('dt').textContent=`Informes · ${r.n}`;$('dsub').textContent='';
   h=`<dl><dt>Monto de crédito</dt><dd>${mx(d.M,2)}</dd><dt>Plazo</dt><dd>${plazo} años</dd><dt>Enganche</dt><dd>${mx(d.valor-d.M)} (${pct(d.eng,1)})</dd><dt>Aforo</dt><dd>${d.valor>0?(d.M/d.valor*100).toFixed(1):'0.0'}%</dd><dt>Tasa anual fija</dt><dd>${pct(r.t)}</dd><dt>Mensualidad${r.first1?` (1er pago, ${r.d1} días)`:''}</dt><dd>${mx(r.men,dec(r))}</dd>${r.first1?`<dt>Mensualidad del mes 2 en adelante</dt><dd>${mx(r.first1,dec(r))}</dd>`:''}<dt>Capital e intereses</dt><dd>${mx(r.base)}</dd><dt>Seguro de vida (1er mes)</dt><dd>${mx(r.vi)}</dd><dt>Seguro de daños</dt><dd>${mx(r.dn)}</dd><dt>Comisión por administración</dt><dd>${mx(r.adm)}</dd><dt>CAT estimado (sin IVA)</dt><dd>${pct(r.cat,1)}</dd><dt>Comisión por apertura</dt><dd>${mx(r.ap)}</dd>${r.apo?`<dt>Aportación (cada 2 meses)</dt><dd>${mx(r.apo,dec(r))}</dd><dt>Aportaciones totales</dt><dd>${mx(r.aTot)}</dd><dt>Se liquida en</dt><dd>${r.meses} meses</dd>`:''}<dt>Enganche mínimo</dt><dd>${mx(d.valor*(100-r.af)/100)}</dd><dt>Total a pagar</dt><dd>${mx(r.tot)}</dd><dt>Intereses totales</dt><dd>${mx(r.int)}</dd><dt>Aforo máximo (${r.af}%) topado al valor de esta casa</dt><dd>${mx(r.topV,2)}</dd>${d.ingreso?`<dt>Crédito máximo preautorizado (por ingreso)</dt><dd>${mx(r.maxIng,2)}</dd>`:''}</dl>${ref&&ref.nt?`<div class="mute small">${esc(ref.nt)}</div>`:''}${r.pc?'<div class="mute small">* Seguros y comisión de administración por confirmar con el banco.</div>':''}<div class="warn"><b>Requisitos para ${TIPOS[tipo].n.toLowerCase()}:</b> Recuerda que cada banco tiene diferentes requisitos para ${TIPOS[tipo].n.toLowerCase()}. Los puedes revisar en el check list, en el botón ${BTN_DOCS}.</div>`;
-  dlgText=shareTxt(d,r);acts=`<button class="btn" type="button" data-x="tram">${VER==='inmo'?BTN_DOCS:'Tramitar con '+esc(r.n)}</button>${VER!=='inmo'?'<button class="btn" type="button" data-x="duda">¿Dudas?</button>':''}`}
+  dlgText=shareTxt(d,r);acts=`<button class="btn" type="button" data-x="tram">${VER==='inmo'?BTN_DOCS:'Tramitar'}</button>${VER!=='inmo'?'<button class="btn" type="button" data-x="duda">¿Dudas?</button>':''}`}
  else if(a==='tram'){$('dt').textContent=`${BTN_DOCS} · ${r.n}`;$('dsub').textContent='Revisa los datos y envía la solicitud al asesor.';
   const miss=[!c&&'nombre completo',!d.bruto&&'ingreso '+ingT(),tipo!=='empleado'&&!d.g&&'giro o actividad'].filter(Boolean);
   dlgText=solicitudTxt(d,r);
@@ -900,7 +900,7 @@ html.cmp .read .stats{row-gap:4px}
 #frm .step{margin-top:2px}
 </style>
 <style>
-@media (min-width:761px){#rx2{display:none!important}}
+#rx2{display:none!important}
 </style>
 <style>.verdict.no{font-weight:700}</style>
 <style>@media (min-width:761px){html[data-ver=guia]:not(.prop) #tlSec .wrap{padding-left:var(--tlx,67px)!important}}</style>
