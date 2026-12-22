@@ -408,7 +408,9 @@ html.own[data-ver=inmo] .brandcfg{display:block}html.own .ghn,html.own #cfLogoPa
     <li>Capacidad de pago: empleados, 50% del ingreso bruto. Independientes y socios: primero se toma el porcentaje del ingreso que corresponde a su giro (100%, 80%, 50% o 10%) y sobre ese ingreso considerado se aplica el 50%. Ingreso bruto necesario = mensualidad ÷ 50% ÷ porcentaje del giro.</li>
     <li>Fuentes: <a href="https://www.hsbc.com.mx/content/dam/hsbc/mx/documents/hipotecario/folleto_digital_hipoteca_full.pdf">folleto HSBC Hipoteca Full</a>, <a href="https://www.banorte.com/dam/jcr:295b2de5-5876-4fbb-9892-191a3493b49b/19062026_Folleto%20Ley%20de%20Transparencia_Nuevos%20precios%20junio.pdf">folleto Banorte (seguros)</a>, <a href="https://hipotecacompara.com/">Hipoteca Compara</a> (simuladores oficiales, nov. 2026), <a href="https://www.banorte.com/dam/jcr:295b2de5-5876-4fbb-9892-191a3493b49b/19102026_Folleto%20Ley%20de%20Transparencia-DF.pdf">folleto Banorte Hipoteca Fuerte</a>. Información de carácter informativo; no es una oferta de crédito.</li>
   </ul>
-  <div class="legal"><b>Aviso legal.</b> Las cifras de este simulador son estimaciones informativas, calculadas con las tasas, comisiones y seguros publicados por cada banco a la fecha de la simulación. No constituyen una oferta, una promesa ni una autorización de crédito. Las condiciones finales (monto, tasa, CAT, plazo, seguros, comisiones y avalúo) las determina cada institución después de su análisis de crédito, del avalúo y de la revisión de la documentación, y pueden cambiar sin previo aviso. Las promociones están sujetas a la vigencia y condiciones de cada banco. El CAT oficial lo informa cada institución. Este simulador no es operado por ninguno de los bancos mencionados; sus nombres y marcas pertenecen a sus respectivos titulares.</div>
+  <details class="legal priv" id="legAv"><summary><b>Aviso legal.</b> <span class="privmas">Toca para leer</span></summary>
+  <p>Las cifras de este simulador son estimaciones informativas, calculadas con las tasas, comisiones y seguros publicados por cada banco a la fecha de la simulación. No constituyen una oferta, una promesa ni una autorización de crédito. Las condiciones finales (monto, tasa, CAT, plazo, seguros, comisiones y avalúo) las determina cada institución después de su análisis de crédito, del avalúo y de la revisión de la documentación, y pueden cambiar sin previo aviso. Las promociones están sujetas a la vigencia y condiciones de cada banco. El CAT oficial lo informa cada institución. Este simulador no es operado por ninguno de los bancos mencionados; sus nombres y marcas pertenecen a sus respectivos titulares.</p>
+  </details>
   <details class="legal priv" id="privAv"><summary><b>Aviso de privacidad.</b> <span class="privmas">Toca para leer</span></summary>
   <p><b>Responsable.</b> <span id="pvResp">[Nombre o razón social del responsable], con domicilio en [domicilio],</span> es responsable del tratamiento de los datos personales que nos proporciones.</p>
   <p><b>Datos que recabamos.</b> Nombre, teléfono, correo electrónico, tipo de ingreso e ingreso mensual, valor del inmueble y enganche, y los documentos que compartas al tramitar tu crédito.</p>
@@ -998,7 +1000,7 @@ html[data-ver=guia]:not(.prop) #frm .derived{padding-top:8px;gap:4px 22px}
 .priv p{margin:6px 0 0}
 
 </style>
-<script>(()=>{const d=document.getElementById('privAv');d.addEventListener('toggle',()=>{if(d.open)setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'end'}),30)})})()</script>
+<script>(()=>{['privAv','legAv'].forEach(id=>{const d=document.getElementById(id);d.addEventListener('toggle',()=>{if(d.open)setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'end'}),30)})})})()</script>
 <script>function privUI(){const r=document.getElementById('pvResp'),m=document.getElementById('pvMail');if(!r)return;if(document.documentElement.dataset.ver==='inmo'){const n=(typeof inmoName==='function'&&inmoName())||'';r.textContent=(n||'La inmobiliaria que te compartió esta simulación')+',';const ml=(typeof bget==='function'&&(bget('simEmpMail')||bget('simAsrMail')))||'';m.textContent=ml||'el correo de la inmobiliaria'}else{r.textContent='[Nombre o razón social del responsable], con domicilio en [domicilio],';m.textContent='[correo de contacto]'}}
 privUI();new MutationObserver(privUI).observe(document.documentElement,{attributes:true,attributeFilter:['data-ver','class']})</script>
 <style>
@@ -1108,5 +1110,6 @@ html[data-ver=guia] .read{margin-top:0!important;height:auto!important}
 </style>
 <style>@media (min-width:761px){.dlg[data-a=tram] .dck{margin-left:-14px!important;margin-right:-14px!important}}</style>
 <style>@media (max-width:760px){.ftabs button{flex:1 1 auto;padding:9px 6px;font-size:12.5px;white-space:nowrap;letter-spacing:-.1px}.ftabs{gap:4px}}</style>
+<style>#legAv+#privAv{margin-top:10px}</style>
 </body>
 </html>
