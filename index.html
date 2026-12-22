@@ -106,11 +106,11 @@ input,select,button{font:inherit;color:inherit}
         <div class="seg" id="tipo" role="radiogroup">
           <button type="button" role="radio" data-v="empleado" aria-checked="true">Empleado</button>
           <button type="button" role="radio" data-v="independiente" aria-checked="false">Independiente</button>
-          <button type="button" role="radio" data-v="socio" aria-checked="false">Socio de empresa</button>
+          <button type="button" role="radio" data-v="socio" aria-checked="false">Socio<span class="lgx"> de empresa</span></button>
         </div></div>
       <div class="f wide" id="prodBox"><label>Esquema de crédito</label>
         <div class="seg" id="prod" role="radiogroup">
-          <button type="button" role="radio" data-v="trad" aria-checked="true">Bancario tradicional</button>
+          <button type="button" role="radio" data-v="trad" aria-checked="true"><span class="lgx">Bancario tradicional</span><span class="shx">Tradicional</span></button>
           <button type="button" role="radio" data-v="apoyo" aria-checked="false">Apoyo Infonavit</button>
           <button type="button" role="radio" data-v="cofi" aria-checked="false">Cofinavit</button>
         </div></div>
@@ -1010,5 +1010,6 @@ html[data-ver=guia]:not(.adm):not(.own):not(.ase) .read{margin-top:0!important;h
 }
 </style>
 <style>@media (min-width:761px){.dgrid .dinf{display:none!important}}</style>
+<style>.shx{display:none}@media (max-width:760px){#tipo .lgx,#prod .lgx{display:none}#prod .shx{display:inline}#tipo,#prod{display:flex!important;flex-wrap:nowrap!important;gap:5px}#prod button:first-child{grid-column:auto}#tipo button,#prod button{flex:1 1 auto;width:auto!important;min-width:0;padding:0 6px!important;font-size:14px;white-space:nowrap}}</style>
 </body>
 </html>
