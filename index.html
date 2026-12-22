@@ -513,7 +513,7 @@ const AVAL_HSBC=[[0,2146],[500001,3422],[1000001,5916],[2000001,9222],[3000001,1
 const UMA_D=117.31; // UMA diaria INEGI vigente desde 1-feb-2026
 function aport(b){const br=num($('ingreso').value);const u=b&&b.umaD?b.umaD*30.4:b&&b.umaSan?UMA_D*30.4:(num($('uma').value)||UMA_M);return tipo==='empleado'&&prod==='apoyo'&&br>0?Math.min(br,25*u)*0.10:0}
 function SWX(r){const f=REF.find(x=>x.id===r.id)||{};if(!f.sinNom||!(tipo==='empleado'||f.swAll))return '';const L=f.id==='scotiabank'?'Vinculación':(f.swLbl||'Vinculación de nómina');return `<span class="swrow"><label class="nomsw"><span class="sw sm"><input type="checkbox" data-nom="${r.id}" ${NOMOFF[r.id]?'':'checked'} aria-label="${esc(r.n)}: ${esc(L)}"><span></span></span>${esc(L)}</label>${r.tierTxt&&r.tierTxt.length>=30?`<span class="swn">${/^(Programa|con )/.test(r.tierTxt)||r.id==='scotiabank'?'':'Tasa: '}${esc(r.tierTxt)}</span>`:''}</span>`}
-function alignRead(){const rd=document.querySelector('.read'),c=document.documentElement.classList.contains('prop')?$('der'):$('cliente'),tp=$('tPlazo');if(!rd||!c||!tp)return;rd.style.marginTop=rd.style.height=rd.style.marginBottom=rd.style.alignSelf='';document.documentElement.classList.remove('cmp');if(innerWidth<=760||document.documentElement.classList.contains('prop'))return;{const de0=document.documentElement;if(de0.dataset.ver==='guia'&&!de0.classList.contains('adm')&&!de0.classList.contains('own')&&!de0.classList.contains('ase'))return}const top=rd.getBoundingClientRect().top,cy=c.getBoundingClientRect().top,ty=((document.querySelector('.ordrow')||tp).getBoundingClientRect().top-18),H=rd.getBoundingClientRect().height;const mt=document.documentElement.dataset.ver==='guia'?0:Math.max(cy-top,0);rd.style.marginTop=mt+'px';const de=document.documentElement;de.classList.remove('cmp');if(de.dataset.ver==='guia'){const dk=$('docs'),tg=(dk&&dk.offsetHeight?dk:$('der'));if(tg){const tb=tg.getBoundingClientRect().bottom;if(rd.getBoundingClientRect().bottom>tb+1){de.classList.add('cmp');const nb=rd.getBoundingClientRect();const want=tb-nb.top;if(want>200){rd.style.height=want+'px';if(rd.scrollHeight>rd.clientHeight+1){rd.style.height='';const over=rd.getBoundingClientRect().bottom-tb;if(over>0){rd.style.marginTop=Math.max(0,mt-over)+'px';const b2=rd.getBoundingClientRect();if(b2.bottom<tb-1)rd.style.height=(tb-b2.top)+'px'}}}}}}}
+function alignRead(){const rd=document.querySelector('.read'),c=document.documentElement.classList.contains('prop')?$('der'):$('cliente'),tp=$('tPlazo');if(!rd||!c||!tp)return;rd.style.marginTop=rd.style.height=rd.style.marginBottom=rd.style.alignSelf='';document.documentElement.classList.remove('cmp');if(innerWidth<=760||document.documentElement.classList.contains('prop'))return;{const de0=document.documentElement;if(de0.dataset.ver==='guia')return}const top=rd.getBoundingClientRect().top,cy=c.getBoundingClientRect().top,ty=((document.querySelector('.ordrow')||tp).getBoundingClientRect().top-18),H=rd.getBoundingClientRect().height;const mt=document.documentElement.dataset.ver==='guia'?0:Math.max(cy-top,0);rd.style.marginTop=mt+'px';const de=document.documentElement;de.classList.remove('cmp');if(de.dataset.ver==='guia'){const dk=$('docs'),tg=(dk&&dk.offsetHeight?dk:$('der'));if(tg){const tb=tg.getBoundingClientRect().bottom;if(rd.getBoundingClientRect().bottom>tb+1){de.classList.add('cmp');const nb=rd.getBoundingClientRect();const want=tb-nb.top;if(want>200){rd.style.height=want+'px';if(rd.scrollHeight>rd.clientHeight+1){rd.style.height='';const over=rd.getBoundingClientRect().bottom-tb;if(over>0){rd.style.marginTop=Math.max(0,mt-over)+'px';const b2=rd.getBoundingClientRect();if(b2.bottom<tb-1)rd.style.height=(tb-b2.top)+'px'}}}}}}}
 addEventListener('resize',()=>requestAnimationFrame(alignRead));
 function dateOK(u){const h=new Date(),t=h.getFullYear()+'-'+String(h.getMonth()+1).padStart(2,'0')+'-'+String(h.getDate()).padStart(2,'0');return t<=u}
 function promoDef(){const o={};REF.forEach(f=>{const on=!!(f.apOffUntil&&dateOK(f.apOffUntil));o[f.id]={ap:on,av:on||!!f.avPromo}});return o}
@@ -980,23 +980,23 @@ privUI();new MutationObserver(privUI).observe(document.documentElement,{attribut
 <style>@media (max-width:760px){.amsum .amtot{grid-column:1/-1}}</style>
 <style>
 @media (min-width:761px){
-html[data-ver=guia]:not(.adm):not(.own):not(.ase) .top{grid-template-columns:minmax(0,1fr)!important;row-gap:14px!important}
-html[data-ver=guia]:not(.adm):not(.own):not(.ase) #frm{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:20px!important}
-html[data-ver=guia]:not(.adm):not(.own):not(.ase) #frm>.step:first-child{order:1}
-html[data-ver=guia]:not(.adm):not(.own):not(.ase) #frm>.f:has(#cliente){order:2;grid-column:auto!important}
-html[data-ver=guia]:not(.adm):not(.own):not(.ase) #frm>.f:has(#tipo){order:3;grid-column:auto!important}
-html[data-ver=guia]:not(.adm):not(.own):not(.ase) #frm>#prodBox{order:5;grid-column:auto!important}
-html[data-ver=guia]:not(.adm):not(.own):not(.ase) #frm>.f:has(#ingreso){order:4;grid-column:auto!important}
-html[data-ver=guia]:not(.adm):not(.own):not(.ase) #frm>#giroBox{order:6;grid-column:auto!important}
-html[data-ver=guia]:not(.adm):not(.own):not(.ase) #frm>#infBox{order:7}
-html[data-ver=guia]:not(.adm):not(.own):not(.ase) #frm>#subBox{order:8}
-html[data-ver=guia]:not(.adm):not(.own):not(.ase) #frm>#ratioBox{order:9}
-html[data-ver=guia]:not(.adm):not(.own):not(.ase) #frm>.step:not(:first-child){order:10}
-html[data-ver=guia]:not(.adm):not(.own):not(.ase) #frm>.f:has(#valor){order:11}
-html[data-ver=guia]:not(.adm):not(.own):not(.ase) #frm>.f:has(#eng){order:12}
-html[data-ver=guia]:not(.adm):not(.own):not(.ase) #frm>#der{order:13}
-html[data-ver=guia]:not(.adm):not(.own):not(.ase) #frm>#docs{order:14}
-html[data-ver=guia]:not(.adm):not(.own):not(.ase) .read{margin-top:0!important;height:auto!important}
+html[data-ver=guia] .top{grid-template-columns:minmax(0,1fr)!important;row-gap:14px!important}
+html[data-ver=guia] #frm{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:20px!important}
+html[data-ver=guia] #frm>.step:first-child{order:1}
+html[data-ver=guia] #frm>.f:has(#cliente){order:2;grid-column:auto!important}
+html[data-ver=guia] #frm>.f:has(#tipo){order:3;grid-column:auto!important}
+html[data-ver=guia] #frm>#prodBox{order:5;grid-column:auto!important}
+html[data-ver=guia] #frm>.f:has(#ingreso){order:4;grid-column:auto!important}
+html[data-ver=guia] #frm>#giroBox{order:6;grid-column:auto!important}
+html[data-ver=guia] #frm>#infBox{order:7}
+html[data-ver=guia] #frm>#subBox{order:8}
+html[data-ver=guia] #frm>#ratioBox{order:9}
+html[data-ver=guia] #frm>.step:not(:first-child){order:10}
+html[data-ver=guia] #frm>.f:has(#valor){order:11}
+html[data-ver=guia] #frm>.f:has(#eng){order:12}
+html[data-ver=guia] #frm>#der{order:13}
+html[data-ver=guia] #frm>#docs{order:14}
+html[data-ver=guia] .read{margin-top:0!important;height:auto!important}
 }
 </style>
 <style>
@@ -1012,5 +1012,6 @@ html[data-ver=guia]:not(.adm):not(.own):not(.ase) .read{margin-top:0!important;h
 <style>.dgrid .dinf{display:none!important}</style>
 <style>.shx{display:none}@media (max-width:760px){#tipo .lgx,#prod .lgx{display:none}#prod .shx{display:inline}#tipo,#prod{display:flex!important;flex-wrap:nowrap!important;gap:5px}#prod button:first-child{grid-column:auto}#tipo button,#prod button{flex:1 1 auto;width:auto!important;min-width:0;padding:0 6px!important;font-size:14px;white-space:nowrap}}</style>
 <style>#frm .f input,#frm .f select,#frm .seg button{border-radius:6px!important}.dgrid>span{border-radius:8px!important}.read{border-radius:10px!important}.read .rxb,.read #rv,.read .verdict{border-radius:6px!important}#reqTop{border-radius:8px!important}</style>
+<style>@media (min-width:761px){html[data-ver=guia]:is(.adm,.own,.ase) #tlSec{margin-top:-12px}}</style>
 </body>
 </html>
