@@ -714,8 +714,9 @@ $('dlg').addEventListener('click',e=>{const ct=e.target.closest('[data-cot]');if
 $('dlg').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const k=b.dataset.del;UP[k].splice(+b.dataset.j,1);if(!UP[k].length)delete UP[k];refreshDocs();$('dtoast').textContent='Archivo quitado.'});
 function refreshDocs(){if(typeof quizRefresh==='function')quizRefresh();const o=$('dbody').querySelector('.dck');if(!o)return;const t=document.createElement('div');t.innerHTML=docsHtml();o.replaceWith(t.firstElementChild);const {d,r}=optInfo($('dlg').dataset.id);if(r){dlgText=solicitudTxt(d,r);const pr=$('dbody').querySelector('.sol pre');if(pr)pr.textContent=dlgText}}
 
-function closeAm(){const b=$('amb').value;$('amort').hidden=true;const r=document.querySelector('.rank [data-b="'+b+'"]');(r&&r.closest('.row')||document.querySelector('.rank')||document.body).scrollIntoView({behavior:'smooth',block:'start'})}
-function openAm(id){$('amb').value=id;$('amp').value=String(plazo);$('amort').hidden=false;amort();$('amort').scrollIntoView({behavior:'smooth',block:'start'})}
+function closeAm(){$('amort').hidden=true;document.documentElement.classList.remove('amopen')}
+function openAm(id){$('amb').value=id;$('amp').value=String(plazo);$('amort').hidden=false;document.documentElement.classList.add('amopen');amort();$('amort').scrollTop=0}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('amort').hidden)closeAm()});
 function table(){
  $('ptab').innerHTML=`<thead><tr><th>Banco</th><th>Tasa 20 años %</th><th>Tasa 15 años %</th><th>Tasa 10 años %</th><th>Tasa 5 años %</th><th>Apertura %</th><th>Vida ‰</th><th>Daños ‰</th><th>Admin. $</th><th>Nota</th><th>Promo comisión apertura</th><th>Promo avalúo</th><th>Mostrar banco</th></tr></thead><tbody>`+
  B.map((b,i)=>{const r=REF[i],cell=(f,j,v,rv)=>`<td><input data-i="${i}" data-f="${f}" data-j="${j}" inputmode="decimal" aria-label="${esc(b.n)} ${f}" value="${v}" class="${v!=rv?'ed':''}"></td>`;
@@ -1118,5 +1119,6 @@ html[data-ver=guia] .read{margin-top:0!important;height:auto!important}
 .smbox b{display:block;font-size:18px;margin:8px 0 6px}.smbox p{margin:4px 0}
 .smok{width:48px;height:48px;border-radius:50%;background:var(--acc);color:#fff;font-size:26px;line-height:48px;margin:0 auto}
 .smact{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}</style>
+<style>#amort:not([hidden]){position:fixed;inset:0;z-index:900;overflow-y:auto;background:var(--bg);margin:0;padding-top:24px!important;padding-bottom:24px;-webkit-overflow-scrolling:touch}html.amopen,html.amopen body{overflow:hidden}</style>
 </body>
 </html>
