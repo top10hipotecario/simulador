@@ -680,7 +680,7 @@ function quizHtml(r){if(FASE===2){const V=[['',vendHtml(r)]];const [n,t]=qCount(
  <div class="qtabs">${S.map((s,i)=>`<button type="button" data-qstep="${i}" aria-pressed="${i===QSTEP}">${i+1}</button>`).join('')}</div>
  <div class="qbar"><i style="width:${((QSTEP+1)/S.length*100).toFixed(0)}%"></i></div>
  <div class="qtt">Paso ${QSTEP+1} de ${S.length} · ${S[QSTEP][0]}</div><div class="qgrid">${S[QSTEP][1]}</div>
- ${QSTEP===S.length-1?qSend():''}<div class="qnav"><button type="button" class="btn" data-qnav="-1"${QSTEP?'':' hidden'}>Atrás</button>${QSTEP<S.length-1?'<button type="button" class="btn acc" data-qnav="1">Siguiente</button>':'<button type="button" class="btn acc" data-x="send">Enviar solicitud</button>'}</div></div>`}
+ ${QSTEP===S.length-1?qSend():''}<div class="qnav"><button type="button" class="btn" data-qnav="-1"${QSTEP?'':' hidden'}>Atrás</button>${QSTEP<S.length-1?'<button type="button" class="btn acc" data-qnav="1">Siguiente</button>':'<button type="button" class="btn acc" data-x="send">Enviar información</button>'}</div></div>`}
 function quizRefresh(){const q=$('qz');if(!q)return;const {r}=optInfo($('dlg').dataset.id);if(!r)return;const y=q.querySelector('.qgrid')?.scrollTop;q.outerHTML=quizHtml(r)}
 function quizTxt(){const L=[],TEL=new Set(['cel','ttel','r1t','r2t','vtel','cvtel','ccel','cttel']),fv=k=>{const v=String(qv(k)).trim();if(!v)return '';if(TEL.has(k)){const d=v.replace(/\D/g,'');return (QA[k+'_l']==null?'+52':QA[k+'_l'])+' '+(d.length===10?d.slice(0,2)+' '+d.slice(2,6)+' '+d.slice(6):d)}return v},add=(l,k)=>{const v=fv(k);if(v)L.push(l+': '+v)};
  add('Celular','cel');add('Correo','mail');add('Estudios','est');
