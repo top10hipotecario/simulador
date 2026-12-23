@@ -771,13 +771,13 @@ async function pdfSalida(u,name,msg){const fn=name.normalize('NFD').replace(/[\u
  const url=URL.createObjectURL(f);let w=null;if(!matchMedia('(pointer:coarse)').matches)try{w=window.open(url,'_blank')}catch(e){}
  if(!w){const a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();a.remove();msg.textContent='PDF descargado: '+fn}setTimeout(()=>URL.revokeObjectURL(url),6e5)}
 function pdfAmort(){const tx=e=>e.textContent.replace(/\s+/g,' ').trim(),bk=tx($('amt').querySelector('.ambn')||$('amt')),hs=[...$('amtab').querySelectorAll('thead th')].map(tx),rs=[...$('amtab').querySelectorAll('tbody tr')].map(r=>[...r.cells].map(tx));if(!rs.length)return;const ti='Tabla de amortización · '+bk,D=pdfDoc(ti),X=36,W=540;
- D.add();D.logo(X,28,30,150);let y=84;D.text(ti,X,y,15,{b:1});y+=15;pdfWrap(tx($('ams')),8.5,W).forEach(l=>{D.text(l,X,y,8.5,{k:'#5d6168'});y+=11});y+=3;
+ D.add();D.logo(X,28,VER==='guia'?40:30,VER==='guia'?200:150);let y=84;D.text(ti,X,y,15,{b:1});y+=15;pdfWrap(tx($('ams')),8.5,W).forEach(l=>{D.text(l,X,y,8.5,{k:'#5d6168'});y+=11});y+=3;
  const cs=[...$('amsum').children].map(d=>{const b=d.querySelector('b'),v=tx(b),c=d.cloneNode(true);c.querySelector('b').remove();return [tx(c),v]}),cw=(W-8*(cs.length-1))/cs.length,ls=cs.map(c=>pdfWrap(c[0],7.5,cw-14)),mh=Math.max(...ls.map(l=>l.length))*9.5+26;
  cs.forEach((c,i)=>{const x=X+i*(cw+8);D.rect(x,y,cw,mh,'','#cfd1d5');ls[i].forEach((l,j)=>D.text(l,x+7,y+12+j*9.5,7.5,{k:'#5d6168'}));D.text(c[1],x+7,y+mh-8,11.5,{b:1})});y+=mh+12;
  const f=50,k=(W-f)/(hs.length-1),hd=()=>{D.rect(X,y,W,18,'#e9eaec');hs.forEach((h,i)=>i?D.text(h,X+f+k*i-4,y+12,7.2,{r:1,b:1}):D.text(h,X+4,y+12,7.2,{b:1}));y+=18};hd();
  rs.forEach(r=>{if(y>738){D.add();y=36;hd()}r.forEach((c,i)=>i?D.text(c,X+f+k*i-4,y+11,7.6,{r:1}):D.text(c,X+4,y+11,7.6));y+=15.5;D.line(X,y,X+W,'#e0e2e5',.4)});
  pdfSalida(D.out(),'Tabla de amortizacion - '+bk,$('amtoast'))}
-function pdfInfo(){const tx=e=>e.textContent.replace(/\s+/g,' ').trim(),ti=tx($('dt')),D=pdfDoc(ti),X=72,R=540;D.add();D.logo(X,36,32,160);let y=98;D.text(ti,X,y,16,{b:1});y+=14;
+function pdfInfo(){const tx=e=>e.textContent.replace(/\s+/g,' ').trim(),ti=tx($('dt')),D=pdfDoc(ti),X=72,R=540;D.add();D.logo(X,36,VER==='guia'?42:32,VER==='guia'?210:160);let y=98;D.text(ti,X,y,16,{b:1});y+=14;
  const dl=$('dbody').querySelector('dl');[...dl.querySelectorAll('dt')].forEach(t=>{D.line(X,y,R);D.text(tx(t),X,y+15,10,{k:'#5d6168'});D.text(tx(t.nextElementSibling),R,y+15,10,{r:1,b:1});y+=23});D.line(X,y,R);y+=16;
  [...$('dbody').querySelectorAll('.mute.small')].forEach(n=>pdfWrap(tx(n),8.5,R-X).forEach(l=>{D.text(l,X,y,8.5,{k:'#5d6168'});y+=11.5}));pdfSalida(D.out(),ti.replace(' · ',' - '),$('dtoast'))}
 $('amPdf').addEventListener('click',pdfAmort);
@@ -1305,5 +1305,6 @@ html[data-ver]:not(.prop) .read{margin-top:0!important;height:auto!important}
 .amsum div{border-radius:10px!important}.amwrap{border-radius:12px!important}#amort select,#amClose,#amPdf{border-radius:8px!important}}</style>
 <style>html[data-ver=inmo] .asrbox{display:none!important}html.prop[data-ver=inmo].haslogo #h1Brand{display:none!important}html.prop[data-ver=inmo].haslogo .bname{display:none!important}html.prop[data-ver=inmo].haslogo .bright{flex:1 1 100%;display:flex;align-items:center;justify-content:space-between}html.prop[data-ver=inmo].haslogo .blogo{order:-1}</style>
 <style>#guiaLogo{display:none}html[data-ver=guia] #t10Logo{display:none!important}html[data-ver=guia] #guiaLogo{display:block;height:96px;width:auto;max-width:100%;margin:2px 0 4px}html[data-ver=guia] #verSub{display:none!important}@media (max-width:760px){html[data-ver=guia] #guiaLogo{height:64px}}</style>
+<style>html[data-ver=guia] .shlogo img{height:52px!important;max-width:240px!important}@media (max-width:760px){html[data-ver=guia] .shlogo img{height:48px!important;max-width:220px!important}}</style>
 </body>
 </html>
