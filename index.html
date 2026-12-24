@@ -1019,7 +1019,7 @@ $('giroBtn').addEventListener('click',giroSheet);$('giro').addEventListener('cha
 function fechaPDF(){const f=new Date(),z=n=>String(n).padStart(2,'0');return z(f.getDate())+'.'+z(f.getMonth()+1)+'.'+f.getFullYear()}
 async function pdfComp(){const P0=plazo,PLS=[plazo];
  sheetLogo('amLogo');for(let i=0;i<20&&!SHJPG;i++)await new Promise(r=>setTimeout(r,60));
- const c=$('cliente').value.trim(),ti='Comparativo hipotecario'+(c?' · '+c:''),D=pdfDoc(ti,1),X=30,W=732,LC=170,NC=5,CW=(W-LC)/NC,gray='#5d6168',BKN={santander:'Santander',banamex:'Banamex',banorte:'Banorte',scotiabank:'Scotiabank',mifel:'Mifel',banregio:'Banregio',bxmas:'BX+',hsbc:'HSBC',afirme:'Afirme',banbajio:'BanBajío'};
+ const c=$('cliente').value.trim(),ti='Comparativo hipotecario'+(c?' · '+c:''),D=pdfDoc(ti),X=36,W=540,LC=128,NC=5,CW=(W-LC)/NC,gray='#5d6168',BKN={santander:'Santander',banamex:'Banamex',banorte:'Banorte',scotiabank:'Scotiabank',mifel:'Mifel',banregio:'Banregio',bxmas:'BX+',hsbc:'HSBC',afirme:'Afirme',banbajio:'BanBajío'};
  const prodTxt=tipo==='empleado'?'Adquisición · '+PROD[prod]:'Adquisición',tipTxt=TIPOS[tipo].n;
  let YC=0;const DATA=PLS.map(pz=>{plazo=pz;const d=calc(),R0=d.rows.filter(r=>r.engOk);return {pz,d,rows:(R0.length?R0:d.rows).slice(0,NC)}});const NP=PLS.length,annex=(pi,i)=>NP+pi*NC+i;
  DATA.forEach(({pz,d,rows},pi)=>{plazo=pz;const ratio=d.ratio||50,pg=d.pg||100;
@@ -1028,20 +1028,25 @@ async function pdfComp(){const P0=plazo,PLS=[plazo];
   y+=16;
   const H=[['Valor de la vivienda',mx(d.valor)],['Monto de crédito',mx(d.M)],['Enganche '+pct(d.eng,0),mx(d.valor-d.M)],['Aforo',(d.valor>0?(d.M/d.valor*100).toFixed(0):'0')+'%'],['Plazo',pz+' años']],hw=W/H.length;
   H.forEach(([l,v],i)=>{const x=X+i*hw;D.rect(x,y,hw-6,32,'','#cfd1d5');D.text(l,x+7,y+11,7.5,{k:gray});D.text(v,x+7,y+25,10.5,{b:1})});y+=42;
-  const y0=y;D.rect(X,y,W,34,'#e9eaec');D.text(prodTxt,X+6,y+14,7.5,{k:gray});D.text(tipTxt+(d.g?' · '+d.g.n+' ('+d.g.p+'%)':''),X+6,y+26,9,{b:1});
+  const y0=y;D.rect(X,y,W,34,'#e9eaec');if(d.g){D.text(prodTxt,X+6,y+10,6.8,{k:gray});D.text(tipTxt,X+6,y+20.5,8.6,{b:1});const gt=d.g.n+' ('+d.g.p+'%)';D.text(gt,X+6,y+30,Math.min(7,7*(LC-12)/Math.max(pdfW(gt,7),1)),{k:'#3b3f45'})}else{D.text(prodTxt,X+6,y+14,7.5,{k:gray});D.text(tipTxt,X+6,y+26,9,{b:1})}
   rows.forEach((r,i)=>{const x=X+LC+i*CW,bn=BKN[r.bk]||r.n,pr=r.id==='banorte'?'HF':r.id==='scotiabank'?'Pagos Oportunos':r.n.startsWith(bn)?r.n.slice(bn.length).trim():'',z1=Math.min(8,8*(CW-4)/Math.max(pdfW(bn,8,1),1));D.text(bn,x+CW/2,y+15,z1,{b:1,c:1});if(pr){const z2=Math.min(6.8,6.8*(CW-4)/Math.max(pdfW(pr,6.8),1)),bx=x+CW/2-pdfW(bn,z1,1)/2;D.text(pr,bx,y+25,z2,{k:'#747982'})}});y+=34;
   FILAS.forEach(([l,f,bold],k)=>{const h=bold?17:15;if(k%2)D.rect(X,y,W,h,'#f4f5f6');D.text(l,X+6,y+h-4.8,8,{b:!!bold});rows.forEach((r,i)=>{const v=f(r),x=X+LC+i*CW,isP=l==='Precalificación',col=isP?(v==='AUTORIZADO'?'#1a7f37':v==='—'?gray:'#c62828'):'#111214',z0=isP?6.6:bold?8.3:7.8,z=Math.min(z0,z0*(CW-4)/Math.max(pdfW(v,z0,!!bold),1));D.text(v,x+CW/2,y+h-4.8,z,{c:1,b:!!bold,k:col})});y+=h;D.line(X,y,X+W,'#e0e2e5',.4)});
   for(let i=0;i<rows.length;i++)D.vdot(X+LC+i*CW,y0+3,y-2);y+=14;
+  ['**Para tu comodidad, solo pusimos las mejores opciones.','Cifras informativas, sujetas a aprobación y condiciones de cada banco. Mensualidad con seguros y comisiones; CAT sin IVA.','Ingreso mínimo: ingreso bruto necesario para que la mensualidad no pase del '+ratio+'% del ingreso'+(pg<100?' (considerando el '+pg+'% del ingreso por el giro)':'')+'.'].forEach(t=>pdfWrap(t,7.5,W).forEach(l=>{D.text(l,X,y,7.5,{k:gray});y+=10}));y+=6;
   YC=y});
- /* anexos: tabla de amortización de cada banco, seguidas, en el espacio que quede */
- let y=YC-4;DATA.forEach(({pz,d,rows})=>{rows.forEach(r=>{const b=B.find(x=>x.id===r.id),n=pz*12,bE=effB(b,d.M,d.valor),S=sched(bE,r.t,d.M,d.valor,n,aport(b)),dd=b.r0?0:2,hasA=S.rows.some(x=>x.a),Y=[];
+ /* anexos: tabla de amortización de cada banco, repartidas con espacio parejo en cada hoja */
+ const RH=10,TB=[];DATA.forEach(({pz,d,rows})=>rows.forEach(r=>{const b=B.find(x=>x.id===r.id),n=pz*12,bE=effB(b,d.M,d.valor),S=sched(bE,r.t,d.M,d.valor,n,aport(b)),dd=b.r0?0:2,hasA=S.rows.some(x=>x.a),Y=[];
    for(let k=0;k*12<S.rows.length;k++){const g=S.rows.slice(k*12,k*12+12);Y.push(['Año '+(k+1),g.reduce((a,x)=>a+x.pg,0),g.reduce((a,x)=>a+x.i,0),g.reduce((a,x)=>a+x.c,0),g.reduce((a,x)=>a+x.vi,0),g.reduce((a,x)=>a+x.dn,0),g.reduce((a,x)=>a+x.adm,0),g.reduce((q,x)=>q+(x.a||0),0),g[g.length-1].s])}
-   const RH=9.3,th=12+11+14+Y.length*RH+6;if(y+th>D.H-30){D.add();D.logo(X,28,VER==='guia'?40:30,VER==='guia'?200:150);D.text(fechaPDF(),X+W,40,9,{r:1,k:gray});y=78}
-   D.text('Tabla de amortización · '+r.n+' · '+pz+' años',X,y+9,10,{b:1});y+=12;
-   D.text(`Tasa fija ${pct(r.t)} · mensualidad ${mx(S.first,dd)}${S.d1?` (1er pago, ${S.d1} días; mes 2 en adelante ${mx(S.rows[1]?S.rows[1].pg:0,dd)})`:''} · CAT ${pct(r.cat,1)} · intereses ${mx(S.sumI)} · total ${mx(b.r0?Math.round(S.tot):S.tot)}`,X,y+8,7.2,{k:gray});y+=11;
+   TB.push({r,pz,S,dd,hasA,Y,h:12+11+14+Y.length*RH})}));
+ const top1=YC,bot=D.H-40,topN=78,PGS=[[]];let used=0,cap=bot-top1;TB.forEach(t=>{if(PGS[PGS.length-1].length&&used+t.h+14>cap){PGS.push([]);used=0;cap=bot-topN}PGS[PGS.length-1].push(t);used+=t.h+(PGS[PGS.length-1].length>1?14:0)});
+ const draw=(t,y)=>{const {r,pz,S,dd,hasA,Y}=t;D.text('Tabla de amortización · '+r.n+' · '+pz+' años',X,y+9,10,{b:1});y+=12;
+   D.text(`Tasa fija ${pct(r.t)} · mensualidad ${mx(S.first,dd)}${S.d1?` (1er pago, ${S.d1} días; mes 2 en adelante ${mx(S.rows[1]?S.rows[1].pg:0,dd)})`:''} · CAT ${pct(r.cat,1)} · intereses ${mx(S.sumI)} · total ${mx(r.bk&&B.find(x=>x.id===r.id).r0?Math.round(S.tot):S.tot)}`,X,y+8,7.2,{k:gray});y+=11;
    const hs=['Periodo','Pago total','Intereses','Capital','Seguro de vida','Seguro de daños','Comisión admin.',...(hasA?['Aportación']:[]),'Saldo'],f=60,kw=(W-f)/(hs.length-1);
    D.rect(X,y,W,14,'#e9eaec');hs.forEach((h,k)=>k?D.text(h,X+f+kw*k-4,y+10,7,{r:1,b:1}):D.text(h,X+4,y+10,7,{b:1}));y+=14;
-   Y.forEach(row=>{const v=[row[0],...[1,2,3,4,5,6].map(k=>mx(row[k],dd)),...(hasA?[row[7]?mx(row[7],dd):'—']:[]),mx(row[8],dd)];v.forEach((c2,k)=>k?D.text(c2,X+f+kw*k-4,y+7.2,6.8,{r:1}):D.text(c2,X+4,y+7.2,6.8));y+=RH;D.line(X,y,X+W,'#e6e8eb',.3)});y+=6})});
+   Y.forEach((row,k)=>{const v=[row[0],...[1,2,3,4,5,6].map(q=>mx(row[q],dd)),...(hasA?[row[7]?mx(row[7],dd):'—']:[]),mx(row[8],dd)];if(k%2)D.rect(X,y,W,RH,'#f7f8f9');v.forEach((c2,q)=>q?D.text(c2,X+f+kw*q-4,y+7.4,6.9,{r:1}):D.text(c2,X+4,y+7.4,6.9));y+=RH;D.line(X,y,X+W,'#e6e8eb',.3)})};
+ PGS.forEach((L,pi)=>{if(!L.length)return;let t0=top1;if(pi){D.add();D.logo(X,28,VER==='guia'?40:30,VER==='guia'?200:150);D.text(fechaPDF(),X+W,40,9,{r:1,k:gray});t0=topN}
+   const sum=L.reduce((a,t)=>a+t.h,0),free=Math.max(bot-t0-sum,0),g=pi?free/(L.length+1):Math.min(free/2,70);let y=t0+(pi?g:g);
+   L.forEach(t=>{draw(t,y);y+=t.h+(pi?g:14)})});
  plazo=P0;pdfSalida(D.out(),ti.replace(' · ',' - '),$('toast'))}
 
 table();render();
