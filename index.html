@@ -1017,14 +1017,14 @@ $('giroBtn').addEventListener('click',giroSheet);$('giro').addEventListener('cha
 
 /* ----- PDF comparativo vertical (bancos en columnas) ----- */
 function fechaPDF(){const f=new Date(),z=n=>String(n).padStart(2,'0');return z(f.getDate())+'.'+z(f.getMonth()+1)+'.'+f.getFullYear()}
-async function pdfComp(){const d=calc(),ids=[...new Set([...document.querySelectorAll('#rank [data-a=am]')].map(b=>b.dataset.b))],rows=ids.map(id=>d.rows.find(r=>r.id===id)).filter(Boolean);if(!rows.length)return;
+async function pdfComp(){const d=calc(),ids=[...new Set([...document.querySelectorAll('#rank [data-a=am]')].map(b=>b.dataset.b))],rows=ids.map(id=>d.rows.find(r=>r.id===id)).filter(Boolean).slice(0,5);if(!rows.length)return;
  sheetLogo('amLogo');for(let i=0;i<20&&!SHJPG;i++)await new Promise(r=>setTimeout(r,60));
- const c=$('cliente').value.trim(),ti='Comparativo hipotecario'+(c?' · '+c:''),D=pdfDoc(ti,1),X=30,W=732,LC=122,NC=Math.max(rows.length,1),CW=(W-LC)/NC,gray='#5d6168',ratio=d.ratio||50,pg=d.pg||100;
+ const c=$('cliente').value.trim(),ti='Comparativo hipotecario'+(c?' · '+c:''),D=pdfDoc(ti,1),X=30,W=732,LC=170,NC=5,CW=(W-LC)/NC,gray='#5d6168',ratio=d.ratio||50,pg=d.pg||100;
  const prodTxt=tipo==='empleado'?'Adquisición · '+PROD[prod]:'Adquisición',tipTxt=TIPOS[tipo].n+(d.g?' · '+d.g.n+' ('+d.g.p+'%)':'');
  const FILAS=[['Mensualidad',r=>mx(r.first1||r.men,dec(r)),1],['Tasa anual',r=>pct(r.t)],['CAT',r=>pct(r.cat,1)],['Comisión por apertura',r=>r.apOff?'$0':mx(r.ap)],['Valor avalúo',r=>avTxt(r,d.valor,0)||'—'],['Ingreso mínimo',r=>mx(Math.ceil((r.first1||r.men)*100/ratio*100/pg))],['Precalificación',r=>r.den?'DENEGADO':!r.engOk?'SIN ENGANCHE':r.ok===null?'—':r.ok?'AUTORIZADO':'DENEGADO',1],['Crédito máx. por inmueble',r=>mx(r.topV)],['Crédito máx. por ingresos',r=>d.ingreso?mx(r.maxIng):'—'],['Total a pagar',r=>mx(r.tot)]];
  const BH=34+FILAS.reduce((a,f)=>a+(f[2]?19:17),0);
  D.add();D.logo(X,28,VER==='guia'?40:30,VER==='guia'?200:150);D.text(fechaPDF(),X+W,40,9,{r:1,k:'#5d6168'});let y=84;D.text(ti,X,y,15,{b:1});y+=16;
- const H=[['Valor de la vivienda',mx(d.valor)],['Monto de crédito',mx(d.M)],['Enganche',mx(d.valor-d.M)+' ('+pct(d.eng,0)+')'],['Aforo',(d.valor>0?(d.M/d.valor*100).toFixed(0):'0')+'%'],['Plazo',plazo+' años']],hw=W/H.length;
+ const H=[['Valor de la vivienda',mx(d.valor)],['Monto de crédito',mx(d.M)],['Enganche '+pct(d.eng,0),mx(d.valor-d.M)],['Aforo',(d.valor>0?(d.M/d.valor*100).toFixed(0):'0')+'%'],['Plazo',plazo+' años']],hw=W/H.length;
  H.forEach(([l,v],i)=>{const x=X+i*hw;D.rect(x,y,hw-6,38,'','#cfd1d5');D.text(l,x+7,y+13,7.5,{k:gray});D.text(v,x+7,y+29,10.5,{b:1})});y+=50;
  for(let p=0;p<rows.length;p+=NC){const B=rows.slice(p,p+NC);if(y+BH>D.H-50){D.add();y=40}
   const y0=y;D.rect(X,y,W,34,'#e9eaec');D.text(prodTxt,X+6,y+14,7.5,{k:gray});D.text(tipTxt,X+6,y+26,9,{b:1});
