@@ -1302,10 +1302,12 @@ html[data-ver]:not(.prop) .read{margin-top:0!important;height:auto!important}
 <style>.dgrid .ding .dpg{font-style:normal;font-size:inherit;color:var(--acc);font-weight:600;white-space:nowrap}.dgrid .ding .dlb{white-space:nowrap}@media (max-width:760px){.dgrid .ding .dlb{letter-spacing:-.25px;font-size:min(13px,3.4vw)}.dgrid>span.ding{padding-left:9px!important;padding-right:7px!important}}</style>
 <style>.gsbox{border-radius:8px!important}
 @media (max-width:760px){#frm .f input,#frm .f select,#frm .seg button,#giroBtn,.read .rxb,.read #rv,.read .verdict{border-radius:6px!important}.read{border-radius:10px!important}.dgrid>span{border-radius:8px!important}
-.dbox{border-radius:10px!important;width:calc(100% - 40px)!important;max-width:calc(100% - 40px)!important}.dbox .btn,#dact>*{border-radius:8px!important}
+.dbox{border-radius:10px!important}.dlg[data-a=info] .dbox{width:calc(100% - 40px)!important;max-width:calc(100% - 40px)!important}.dlg[data-a=tram] .dbox{width:calc(100% - 12px)!important;max-width:calc(100% - 12px)!important}.dbox .btn,#dact>*{border-radius:8px!important}
 .amsum div{border-radius:10px!important}.amwrap{border-radius:12px!important}#amort select,#amClose,#amPdf{border-radius:8px!important}}</style>
 <style>html[data-ver=inmo] .asrbox{display:none!important}html.prop[data-ver=inmo].haslogo #h1Brand{display:none!important}html.prop[data-ver=inmo].haslogo .bname{display:none!important}html.prop[data-ver=inmo].haslogo .bright{flex:1 1 100%;display:flex;align-items:center;justify-content:space-between}html.prop[data-ver=inmo].haslogo .blogo{order:-1}</style>
 <style>#guiaLogo{display:none}html[data-ver=guia] #t10Logo{display:none!important}html[data-ver=guia] #guiaLogo{display:block;height:96px;width:auto;max-width:100%;margin:2px 0 4px}html[data-ver=guia] #verSub{display:none!important}@media (max-width:760px){html[data-ver=guia] #guiaLogo{height:64px}}</style>
 <style>html[data-ver=guia] .shlogo img{height:52px!important;max-width:240px!important}@media (max-width:760px){html[data-ver=guia] .shlogo img{height:48px!important;max-width:220px!important}}</style>
+<style>.dlg[data-a=tram] #qz,.dlg[data-a=tram] #firm{margin-left:var(--qzm,0);margin-right:var(--qzm,0)}</style>
+<script>(function(){const f=()=>{const d=document.querySelector('.dlg[data-a=tram] .dck'),q=document.querySelector('.dlg[data-a=tram] #qz');if(!d||!q)return;const m=getComputedStyle(d).marginLeft;document.querySelector('.dlg').style.setProperty('--qzm',m)};new MutationObserver(f).observe(document.getElementById('dbody'),{childList:true,subtree:true});addEventListener('resize',f)})()</script>
 </body>
 </html>
