@@ -1058,7 +1058,7 @@ function compM(md){md=md||1;const d=calc(),R0=d.rows.filter(r=>r.engOk),rows=(R0
  sheetLogo('amLogo');const lg=$('amLogo').innerHTML;
  const H=[['Valor de la vivienda',mx(d.valor)],['Monto de crédito',mx(d.M)],['Enganche '+pct(d.eng,0),mx(d.valor-d.M)],['Aforo',(d.valor>0?(d.M/d.valor*100).toFixed(0):'0')+'%'],['Plazo',plazo+' años']];
  m.innerHTML=`<div class="cmbox" role="dialog" aria-label="Comparativo"><div class="cmhd"><div class="cmlg">${lg}</div><span class="cmdt">${fechaPDF()}</span></div><h3>Comparativo hipotecario${c?' · '+esc(c):''}</h3>
- ${md===2?`<div class="cmord"><div class="cmtr cmor"><span class="cmlb">Ordenar por</span><div class="tabs" data-cm="tOrden">${[['cat','CAT'],['tasa','Tasa'],['pago','Pago']].map(([v,t])=>`<button type="button" role="tab" data-v="${v}" aria-selected="${$('tOrden').querySelector('[data-v='+v+']').getAttribute('aria-selected')}">${t}</button>`).join('')}</div></div><div class="cmtr cmyr"><div class="tabs plazo" data-cm="tPlazo">${[...$('tPlazo').querySelectorAll('button')].map(b=>`<button type="button" role="tab" data-v="${b.dataset.v}" aria-selected="${b.getAttribute('aria-selected')}">${b.dataset.v}<small>años</small></button>`).join('')}</div></div></div>`:`<div class="cmh">${H.map(([l,v])=>`<div><small>${esc(l)}</small><b>${esc(v)}</b></div>`).join('')}</div>`}
+ ${md===2?`<div class="cmord"><div class="cmtr cmor"><span class="cmlb">Ordenar por</span><div class="tabs" data-cm="tOrden">${[['cat','CAT'],['tasa','Tasa de interés'],['pago','Pago mensual']].map(([v,t])=>`<button type="button" role="tab" data-v="${v}" aria-selected="${$('tOrden').querySelector('[data-v='+v+']').getAttribute('aria-selected')}">${t}</button>`).join('')}</div></div><div class="cmtr cmyr"><div class="tabs plazo" data-cm="tPlazo">${[...$('tPlazo').querySelectorAll('button')].map(b=>`<button type="button" role="tab" data-v="${b.dataset.v}" aria-selected="${b.getAttribute('aria-selected')}">${b.dataset.v}<small>años</small></button>`).join('')}</div></div></div>`:`<div class="cmh">${H.map(([l,v])=>`<div><small>${esc(l)}</small><b>${esc(v)}</b></div>`).join('')}</div>`}
  <div class="cmsc"><table class="cmt"><thead><tr><th class="cml"><b>${tipo==='empleado'?'Adquisición · '+esc(PROD[prod]):'Adquisición'}</b><small class="cmtp">${esc(TIPOS[tipo].n)}${d.g?' '+d.g.p+'%':''}</small></th>${rows.map(r=>{const [bn,pr]=prd(r);return `<th><b>${esc(bn)}</b>${pr?`<small>${esc(pr)}</small>`:''}</th>`}).join('')}</tr></thead>
  <tbody>${F.map(([l,f,b],k)=>`<tr class="${b?'bo':''}"><td class="cml">${esc(l)}</td>${rows.map(r=>{const v=f(r),cl=l==='Precalificación'?(v==='AUTORIZADO'?'ok':v==='—'?'':'no'):'';return `<td class="${cl}">${esc(v)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
  <p class="cmn">**Para tu comodidad, solo pusimos las mejores opciones.<br>Cifras informativas, sujetas a aprobación y condiciones de cada banco. Mensualidad con seguros y comisiones; CAT sin IVA.<br>Ingreso mínimo: ingreso bruto necesario para que la mensualidad no pase del ${ratio}% del ingreso${pg<100?' (considerando el '+pg+'% del ingreso por el giro)':''}.</p>
@@ -1399,6 +1399,18 @@ html[data-ver]:not(.prop) .read{margin-top:0!important;height:auto!important}
 <style>
 .rank .mcl>span{font-weight:700}
 @media(min-width:601px){#rank .row>.r.cm,#rank .row>.r.tasa,#rank .row>.r.c5,#rank .row>.r.c6{font-size:14px!important;font-weight:500!important;color:var(--ink)}}
+</style>
+<style>
+.cmor .tabs button[aria-selected=true]{border-bottom:3px solid #ff3d00!important}
+.cmyr .tabs button[aria-selected=true]{color:#ff3d00!important;font-weight:700!important}
+.cmor .tabs button{padding:4px 10px!important}
+@media(max-width:600px){.cmyr .tabs button:not([aria-selected=true]){color:#9ca1a8!important}.cmor .tabs button{font-size:14px!important;padding:4px 7px!important}}
+</style>
+<style>
+.cmor .tabs{display:flex!important;width:100%!important;max-width:560px;align-self:center!important}
+.cmor .tabs button{flex:1;font-weight:600!important;color:#6b7078!important;font-size:15px!important;padding:8px 4px 9px!important;border-bottom:3px solid transparent!important;white-space:nowrap}
+.cmor .tabs button[aria-selected=true]{color:var(--ink)!important;border-bottom:3px solid #ff4f00!important}
+@media(max-width:600px){.cmor .tabs button{font-size:14.5px!important;padding:8px 2px 9px!important}}
 </style>
 </body>
 </html>
