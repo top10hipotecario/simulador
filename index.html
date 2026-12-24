@@ -634,11 +634,11 @@ function openDlg(a,id){const {d,r,ref}=optInfo(id);if(!r)return;const c=$('clien
   const miss=[!c&&'nombre completo',!d.bruto&&'ingreso '+ingT(),tipo!=='empleado'&&!d.g&&'giro o actividad'].filter(Boolean);
   dlgText=solicitudTxt(d,r);
   h=(miss.length?`<div class="warn">Falta capturar: ${miss.join(', ')}.</div>`:'')+(r.ok===false||!r.engOk?`<div class="warn">${r.den?'DENEGADO: '+esc(r.den)+'.':!r.engOk?'El enganche es menor al mínimo de este banco.':'La mensualidad supera la capacidad de endeudamiento.'} El asesor puede revisar alternativas.</div>`:'')+docsHtml()+quizHtml(r)+firmHtml()+`<details class="sol"><summary>Ver resumen de la solicitud</summary><pre>${esc(dlgText)}</pre></details>`;
-  acts=''}
+  acts=VER!=='inmo'?'<button class="btn" type="button" data-x="duda">¿Dudas?</button>':''}
  else {$('dt').textContent=`Compartir · ${r.n}`;$('dsub').textContent='Resumen listo para enviar.';dlgText=shareTxt(d,r);
   h=`<pre>${esc(dlgText)}</pre>`;acts=`<a class="btn acc" href="https://wa.me/?text=${encodeURIComponent(dlgText)}" target="_blank" rel="noopener">Compartir por WhatsApp</a>`}
  $('dbody').innerHTML=h;$('dact').innerHTML=acts+`${a==='info'||a==='tram'?'':'<button class="btn" type="button" data-x="copy">Copiar texto</button>'}<button class="btn" type="button" data-x="close">Cerrar</button>`;
- if(a==='info'){sheetLogo('dlgLogo');$('dact').insertAdjacentHTML('beforeend','<button class="btn acc shpdf" type="button" data-x="pdf"><span class="pdfL">Imprimir o enviar PDF</span><span class="pdfS">Enviar PDF</span></button>')}else $('dlgLogo').innerHTML='';$('dtoast').textContent='';$('dlg').dataset.id=id;$('dlg').dataset.a=a;$('dlg').hidden=false;const fb=$('dact').querySelector('a,button');if(fb)fb.focus({preventScroll:true});const bx=$('dlg').querySelector('.dbox');if(bx)bx.scrollTop=0;$('dbody').scrollTop=0}
+ if(a==='info'){sheetLogo('dlgLogo');$('dact').querySelector('[data-x=close]').insertAdjacentHTML('beforebegin','<button class="btn acc shpdf" type="button" data-x="pdf"><span class="pdfL">Imprimir o enviar PDF</span><span class="pdfS">Enviar PDF</span></button>')}else $('dlgLogo').innerHTML='';$('dtoast').textContent='';$('dlg').dataset.id=id;$('dlg').dataset.a=a;$('dlg').hidden=false;const fb=$('dact').querySelector('a,button');if(fb)fb.focus({preventScroll:true});const bx=$('dlg').querySelector('.dbox');if(bx)bx.scrollTop=0;$('dbody').scrollTop=0}
 function b64(f){return new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=()=>ko(r.error);r.readAsDataURL(f)})}
 async function postJ(url,o){const r=await fetch(url,{method:'POST',body:JSON.stringify(o)});const j=await r.json();if(!j.ok)throw new Error(j.error||'Error del servidor');return j}
 function dudaWA(id){const {d,r}=optInfo(id);if(!r)return;const c=$('cliente').value.trim();const t=[`Hola, ${c?'soy '+c+' y ':''}tengo dudas sobre mi simulación con ${r.n}:`,`Valor del inmueble ${mx(d.valor)} · crédito ${mx(d.M)} a ${plazo} años`,`Mensualidad ${mx(r.first1||r.men,dec(r))} · tasa ${pct(r.t)} · CAT ${pct(r.cat,1)}`,'',`Mi simulación: ${ligaU(stHash())}`].join('\n');window.open(waLink(t),'_blank','noopener')}
@@ -1065,7 +1065,7 @@ function compM(md){md=md||1;const d=calc(),R0=d.rows.filter(r=>r.engOk),rows=md=
  <div class="cmsc"><table class="cmt"><thead><tr><th class="cml"><b>${tipo==='empleado'?'Adquisición · '+esc(PROD[prod]):'Adquisición'}</b><small class="cmtp">${esc(TIPOS[tipo].n)}${d.g?' '+d.g.p+'%':''}</small></th>${rows.map(r=>{const [bn,pr]=prd(r);return `<th><b>${esc(bn)}</b>${pr?`<small>${esc(pr)}</small>`:''}</th>`}).join('')}</tr></thead>
  <tbody>${F.map(([l,f,b],k)=>`<tr class="${b?'bo':''}"><td class="cml">${esc(l)}</td>${rows.map(r=>{const v=f(r),cl=l==='Precalificación'?(v==='AUTORIZADO'?'ok':v==='—'?'':'no'):'';return `<td class="${cl}">${esc(v)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
  ${md===2?`<div class="cmnr"><p class="cmn">*Para tu comodidad, solo pusimos las mejores opciones.<br>*Cifras informativas, sujetas a aprobación y condiciones de cada banco. Mensualidad con seguros y comisiones; CAT sin IVA.<br>*Ingreso mínimo: ingreso bruto necesario para que la mensualidad no pase del ${ratio}% del ingreso${pg<100?' (considerando el '+pg+'% del ingreso por el giro)':''}.</p><label class="cmsw"><input type="checkbox" id="cmAll"${CMALL?' checked':''}><span class="cmtg"></span>Mostrar todos los bancos</label></div>`:''}<p class="cmn cm1n">**Para tu comodidad, solo pusimos las mejores opciones.<br>Cifras informativas, sujetas a aprobación y condiciones de cada banco. Mensualidad con seguros y comisiones; CAT sin IVA.<br>Ingreso mínimo: ingreso bruto necesario para que la mensualidad no pase del ${ratio}% del ingreso${pg<100?' (considerando el '+pg+'% del ingreso por el giro)':''}.</p>
- <div class="cmact"><span class="cmhint">Desliza la tabla a la izquierda o derecha para ver todos los bancos.</span>${md===2?'<button type="button" class="btn pri" data-cmpdf>Imprimir o enviar PDF</button>':''}<button type="button" class="btn acc" data-cmx>Cerrar</button></div></div>`;
+ <div class="cmact"><span class="cmhint">Desliza la tabla a la izquierda o derecha para ver todos los bancos.</span>${md===2?'<button type="button" class="btn acc" data-cmpdf>Imprimir o enviar PDF</button>':''}<button type="button" class="btn acc" data-cmx>Cerrar</button></div></div>`;
  m.classList.toggle('cm2',md===2);m.hidden=false;document.documentElement.classList.add('amopen');m.scrollTop=0}
 
 table();render();
@@ -1426,12 +1426,13 @@ html[data-ver]:not(.prop) .read{margin-top:0!important;height:auto!important}
 .cm2 .cmt thead th:not(.cml){text-align:left}.cm2 .cmt thead th:not(.cml) small{padding-left:0}
 .cmor .tabs button{flex:1 1 0!important;min-width:0!important;font-weight:600!important}
 .cmyr .tabs{width:100%!important;max-width:560px;justify-content:stretch}.cmyr .tabs button{flex:1 1 0!important;min-width:0!important}
-.cmact .btn.pri{margin-left:auto}
+.cmact [data-cmpdf]{margin-left:auto}
 </style>
 <style>
 .cmor .tabs button[aria-selected],.cmor .tabs button[aria-selected=true]{padding:8px 2px 9px!important;flex:1 1 0!important}
 .cmor .tabs,.cmyr .tabs{gap:0!important;max-width:560px!important;width:100%!important}
 @media(max-width:600px){.cmor .tabs button[aria-selected],.cmor .tabs button[aria-selected=true]{font-size:13.5px!important}}
 </style>
+<style>.dlg[data-a=info] #dact [data-x=tram]{order:1}.dlg[data-a=info] #dact .shpdf{order:2}.dlg[data-a=info] #dact [data-x=duda]{order:3}.dlg[data-a=info] #dact [data-x=close]{order:4}</style>
 </body>
 </html>
