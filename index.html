@@ -590,7 +590,7 @@ function render(){ giroLbl();{const l=$('ingLbl');if(l)l.textContent=`Ingreso ${
  const key=orden==='pago'?'mv':orden==='cat'?'cat':'t',vals=R.map(r=>r[key]),lo=Math.min(...vals),hi=Math.max(...vals),sp=(hi-lo)||1;
  $('sc').innerHTML='<div class="rail"></div>'+R.map((r,i)=>`<div class="tick${i===0?' on':''}" style="left:calc(${((r[key]-lo)/sp*100).toFixed(2)}% - 1px)" title="${esc(r.n)}"></div>`).join('')+`<span class="lo num">${orden==='pago'?mx(lo):pct(lo,orden==='cat'?1:2)}</span><span class="hi num">${orden==='pago'?mx(hi):pct(hi,orden==='cat'?1:2)}</span>`;
  $('rs').innerHTML=`<div>${orden==='pago'?'Tasa':'Mensualidad'}<b class="num">${orden==='pago'?pct(best.t):mx(best.first1||best.men,dec(best))}</b></div><div>${orden==='cat'?'Tasa':'CAT estimado'}<b class="num">${orden==='cat'?pct(best.t):pct(best.cat,1)}</b></div><div>Ingreso ${ingT()} necesario<b class="num">${mx(best.ing*f)}</b></div>`;
-  {const vis=R.filter(r=>r.ok!==false),pool=vis.length?vis:R,worst=pool.reduce((a,r)=>r.mv>a.mv?r:a,pool[0]);let h='';
+  {const pool=R,worst=pool.reduce((a,r)=>r.mv>a.mv?r:a,pool[0]);let h='';
    const dm=worst.mv-best.mv,dt=worst.tot-best.tot;
    if(pool.length>1&&dm>0.5&&worst.id!==best.id)h+=`<div class="rxb"><span class="t">Tu ahorro</span>Con <b class="o">${esc(best.n)}</b> ahorras <b class="num">${mx(dm,2)} al mes</b>${dt>0?` y <b class="num">${mx(dt)} en total</b>`:''} frente a la opción más cara (${esc(worst.n)}).</div>`;
    const fd=x=>{try{return new Date(x+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})}catch(e){return x}};
@@ -1077,13 +1077,13 @@ var TBLV=false;
  const upd=()=>{rk.hidden=TBLV;box.hidden=!TBLV;if(TBLV)compM(2,true);sync()};
  if(window.__tvLink){chk.checked=true;TBLV=true;VERB=true;upd();setTimeout(()=>{render();updRead()},0)}
  chk.addEventListener('change',()=>{TBLV=chk.checked;VERB=TBLV;SELB=null;upd();render();updRead()});
- box.addEventListener('change',e=>{if(e.target.id==='cmAll'){CMALL=e.target.checked;compM(2,true)}});
+
  const rd=document.querySelector('.read'),home=rd&&rd.parentNode,nx=rd&&rd.nextSibling,ra=document.createElement('div');ra.id='readActs';ra.className='racts';if(rd){$('reqTop').after(ra)}
  const updRead=()=>{if(!rd)return;const on=TBLV&&VERB;if(on){if(rd.parentNode!==box.parentNode||rd.previousElementSibling!==box)box.after(rd)}else if(rd.parentNode!==home){home.insertBefore(rd,nx);rd.style.maxWidth=rd.style.width=rd.style.boxSizing=rd.style.marginLeft=rd.style.marginRight=''}rd.classList.toggle('rdmv',on);$('reqTop').hidden=on;ra.hidden=!on;
   if(on){const nm=$('rb').textContent,row=[...rk.querySelectorAll('.row:not(.h)')].find(r=>{const b=r.querySelector('.acts [data-b]');return b&&(SELB?b.dataset.b===SELB:true)}),acts=row&&row.querySelector('.acts');const id=SELB||(row&&row.querySelector('.acts [data-b]').dataset.b)||'',tl=acts&&acts.querySelector('[data-a=tram]');ra.innerHTML=id?`<button type="button" data-a="tram" data-b="${id}">${tl?tl.textContent:'Tramitar'}</button><button type="button" data-a="info" data-b="${id}">Informes</button><button type="button" data-a="pdfc" data-b="${id}">PDF</button>${acts&&acts.querySelector('[data-a=duda]')?`<button type="button" data-a="duda" data-b="${id}">¿Dudas?</button>`:''}<button type="button" data-rcl>Cerrar</button>`:''}};
  ra.addEventListener('click',e=>{if(e.target.closest('[data-rcl]')){SELB=null;render();updRead();box.scrollIntoView({behavior:'smooth',block:'start'});return}const b=e.target.closest('[data-a]');if(!b)return;e.preventDefault();const o=rk.querySelector('.acts [data-a="'+b.dataset.a+'"][data-b="'+b.dataset.b+'"]');o&&o.click()});
  box.addEventListener('change',e=>{if(e.target.id==='cmVer'){VERB=e.target.checked;if(!VERB)SELB=null;render();updRead()}});
- box.addEventListener('click',e=>{if(e.target.closest('[data-cmpdf]')){pdfComp({noAm:1,all:CMALL,ast:1});return}const v=e.target.closest('[data-ver]');if(v){SELB=v.dataset.ver;render();updRead();rd&&setTimeout(()=>rd.scrollIntoView({behavior:'smooth',block:'start'}),60)}});
+ box.addEventListener('click',e=>{const sw=e.target.closest('.cmsw');if(sw){e.preventDefault();CMALL=!CMALL;compM(2,true);sync();return}if(e.target.closest('[data-cmpdf]')){pdfComp({noAm:1,all:CMALL,ast:1});return}const v=e.target.closest('[data-ver]');if(v){SELB=v.dataset.ver;render();updRead();rd&&setTimeout(()=>rd.scrollIntoView({behavior:'smooth',block:'start'}),60)}});
  new MutationObserver(()=>{if(TBLV)compM(2,true);updRead();sync()}).observe(rk,{childList:true,subtree:true,characterData:true})})();
 
 table();render();
