@@ -570,7 +570,7 @@ function calc(){
 }
 function ingT(){return 'bruto'}
 function render(){ giroLbl();{const l=$('ingLbl');if(l)l.textContent=`Ingreso ${ingT()} mensual (MXN)`;}
- const d=calc(),ALL=d.rows,R0=ALL.filter(r=>r.engOk),R=R0.length?R0:ALL,best=R.find(r=>!r.den)||R[0],maxC=R.reduce((a,r)=>r.max>a.max?r:a,R[0]);
+ const d=calc(),ALL=d.rows,R0=ALL.filter(r=>r.engOk),R=R0.length?R0:ALL,best=(VERB&&SELB&&R.find(r=>r.id===SELB))||R.find(r=>!r.den)||R[0],maxC=R.reduce((a,r)=>r.max>a.max?r:a,R[0]);
  $('der').innerHTML=(()=>{const n=$('cliente').value.trim().split(/\s+/)[0];return `<span class="hola">${n?`<span class="holan">${esc(n.charAt(0).toUpperCase()+n.slice(1))}, el</span><span class="holae">El</span>`:'El'} mejor crédito según tu perfil:</span>`})()+`<div class="dgrid"><span class="line vinm">Valor del inmueble <b class="num">${mx(d.valor)}</b></span><span class="credit">${d.infM||d.subM?'Monto de crédito del banco':'Monto de crédito'}<b class="num">${mx(d.M)}</b></span>${d.infM?`<span class="line dinf">Crédito Infonavit <b class="num">${mx(d.infM)}</b></span>`:''}${d.subM?`<span class="line dinf">Saldo subcuenta de vivienda <b class="num">${mx(d.subM)}</b></span>`:''}<span class="dengp">Enganche <b class="num">${pct(d.eng,1)}</b></span><span class="ding"><span class="dlb">Ingreso considerado${d.ingreso&&d.pg<100?` <i class="dpg">${d.pg}%</i>`:''}</span><b class="num">${d.ingreso?mx(d.ingreso):'—'}</b></span><span class="daf">Aforo <b class="num">${pct(100-d.eng,1)}</b></span><span class="dcap"><span class="dlb">Capacidad de pago <span class="cpl">máxima</span><span class="cps">máx.</span></span><b class="num">${d.ingreso?mx(d.cap):'—'}</b></span></div>${d.ingreso?`<span class="dingl">Ingreso considerado <b class="num">${mx(d.ingreso)}</b>${d.pg<100?` <span class="mute">(${d.pg}% del bruto)</span>`:''}</span><span class="line dcapl">Capacidad de endeudamiento máxima <b class="num">${mx(d.cap)}</b></span><span class="line dmaxl">Crédito máximo preautorizado <b class="num">${mx(maxC.max)}</b> ${maxC.lim?`<span class="mute">(Topado al ${maxC.af}% de aforo)</span>`:''}</span>`:''}`;
  $('giroBox').hidden=tipo==='empleado';$('infBox').hidden=$('subBox').hidden=!(tipo==='empleado'&&prod==='cofi');$('prodBox').hidden=tipo!=='empleado';
  document.querySelectorAll('#prod button').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===prod));
@@ -584,7 +584,7 @@ function render(){ giroLbl();{const l=$('ingLbl');if(l)l.textContent=`Ingreso ${
   const engMin=100-Math.max(...ALL.map(r=>r.af)),engNote=ALL.some(r=>!r.engOk)?(ALL.every(r=>!r.engOk)?` Enganche mínimo: ${mx(d.valor*engMin/100)} (${engMin}%).`:` ${ALL.filter(r=>!r.engOk).map(r=>r.n).join(', ')} requiere enganche mínimo de ${mx(d.valor*(100-Math.min(...ALL.filter(r=>!r.engOk).map(r=>r.af)))/100)} (${100-Math.min(...ALL.filter(r=>!r.engOk).map(r=>r.af))}%).`):'';
   v.innerHTML=(nOk?`Capacidad máxima de crédito: <b>${mx(bestOk.max)}</b>${bestOk.lim?` <span style="opacity:.7">(Topado al ${bestOk.af}% de aforo)</span>`:` <span style="opacity:.7">(Tope: ${bestOk.af}% de aforo)</span>`}`:R.every(r=>!r.engOk)?`El enganche de ${mx(d.valor-d.M)} (${pct(d.eng,1)}) no alcanza el mínimo de ningún banco.`:`Con ${ingTxt} no alcanza en ninguna opción. Ingreso ${ingT()} necesario: ${mx(Math.min(...R.map(r=>r.ing))*f)}, o un crédito máximo de ${mx(Math.max(...R.map(r=>r.max)))}.`)+engNote}
  else v.hidden=true;
- $('rk').textContent=(orden==='pago'?'Más barato por pago mensual':orden==='cat'?'CAT más bajo':'Tasa más baja')+' · '+plazo+' años';
+ $('rk').textContent=VERB&&SELB&&best.id===SELB?'Opción seleccionada · '+plazo+' años':(orden==='pago'?'Más barato por pago mensual':orden==='cat'?'CAT más bajo':'Tasa más baja')+' · '+plazo+' años';
  $('rb').textContent=best.n;
  $('rm').innerHTML=orden==='pago'?`${mx(best.first1||best.men,dec(best))} <small>/ mes</small>`:orden==='cat'?`${pct(best.cat,1)} <small>CAT sin IVA</small>`:`${pct(best.t)} <small>anual fija</small>`;
  const key=orden==='pago'?'mv':orden==='cat'?'cat':'t',vals=R.map(r=>r[key]),lo=Math.min(...vals),hi=Math.max(...vals),sp=(hi-lo)||1;
@@ -1017,7 +1017,7 @@ $('giroBtn').addEventListener('click',giroSheet);$('giro').addEventListener('cha
 
 /* ----- PDF comparativo vertical (bancos en columnas) ----- */
 function fechaPDF(){const f=new Date(),z=n=>String(n).padStart(2,'0');return z(f.getDate())+'.'+z(f.getMonth()+1)+'.'+f.getFullYear()}
-var CMALL=false;
+var CMALL=false,VERB=false,SELB=null;
 async function pdfComp(opt){opt=opt||{};const P0=plazo,PLS=[plazo];
  sheetLogo('amLogo');for(let i=0;i<20&&!SHJPG;i++)await new Promise(r=>setTimeout(r,60));
  const c=$('cliente').value.trim(),ti='Comparativo hipotecario'+(c?' · '+c:''),D=pdfDoc(ti),X=36,W=540,LC=128,NC=5,CW=(W-LC)/NC,gray='#5d6168',BKN={santander:'Santander',banamex:'Banamex',banorte:'Banorte',scotiabank:'Scotiabank',mifel:'Mifel',banregio:'Banregio',bxmas:'BX+',hsbc:'HSBC',afirme:'Afirme',banbajio:'BanBajío'};
@@ -1056,27 +1056,32 @@ async function pdfComp(opt){opt=opt||{};const P0=plazo,PLS=[plazo];
 /* ----- comparativo en pantalla (PDF M): bancos en columnas, se desliza a los lados ----- */
 function compM(md,inl){md=md||1;const d=calc(),R0=d.rows.filter(r=>r.engOk),rows=md===2&&CMALL?d.rows:(R0.length?R0:d.rows).slice(0,5),ratio=d.ratio||50,pg=d.pg||100,c=$('cliente').value.trim();
  const BKN={santander:'Santander',banamex:'Banamex',banorte:'Banorte',scotiabank:'Scotiabank',mifel:'Mifel',banregio:'Banregio',bxmas:'BX+',hsbc:'HSBC',afirme:'Afirme',banbajio:'BanBajío'},prd=r=>{const bn=BKN[r.bk]||r.n;return [bn,r.id==='banorte'?'HF':r.id==='scotiabank'?'Pagos Oportunos':r.n.startsWith(bn)?r.n.slice(bn.length).trim():'']};
- const F=[['Mensualidad',r=>mx(r.first1||r.men,dec(r)),1],['Tasa anual',r=>pct(r.t)],['CAT',r=>pct(r.cat,1)],['Comisión por apertura',r=>r.apOff?'$0':mx(r.ap)],['Valor avalúo',r=>avTxt(r,d.valor,0)||'—'],['Ingreso mínimo',r=>mx(Math.ceil((r.first1||r.men)*100/ratio*100/pg))],['Precalificación',r=>r.den?'DENEGADO':!r.engOk?'SIN ENGANCHE':r.ok===null?'—':r.ok?'AUTORIZADO':'DENEGADO',1],['Máximo por Inmueble',r=>mx(r.topV)],['Máximo por Ingreso',r=>d.ingreso?mx(r.maxIng):'—'],['Total a pagar',r=>mx(r.tot)]];
+ const F=[['Mensualidad',r=>mx(r.first1||r.men,dec(r)),1],['Tasa anual',r=>pct(r.t)],['CAT',r=>pct(r.cat,1)],['Comisión por apertura',r=>r.apOff?'$0':mx(r.ap)],['Valor avalúo',r=>avTxt(r,d.valor,0)||'—'],['Aforo',r=>(d.valor>0?(d.M/d.valor*100).toFixed(0):'0')+'%'],['Ingreso mínimo',r=>mx(Math.ceil((r.first1||r.men)*100/ratio*100/pg))],['Crédito máximo',r=>d.ingreso?mx(r.maxIng):'—'],['Precalificación',r=>r.den?'DENEGADO':!r.engOk?'SIN ENGANCHE':r.ok===null?'—':r.ok?'AUTORIZADO':'DENEGADO',1],['Total a pagar',r=>mx(r.tot)],['Vinculación',r=>{const f=REF.find(x=>x.id===r.id)||{};return (f.sinNom&&(tipo==='empleado'||f.swAll)&&!NOMOFF[r.id])||/Programa Platino/.test(r.tierTxt||'')?'✓':'✗'}]];
  let m=inl?$('cmInl'):$('compM');if(!m&&!inl){m=document.createElement('div');m.id='compM';m.className='cmw';document.body.appendChild(m);m.addEventListener('change',e=>{if(e.target.id==='cmAll'){CMALL=e.target.checked;const sy=m.scrollTop;compM(2);m.scrollTop=sy}});m.addEventListener('click',e=>{if(e.target.closest('[data-cmpdf]')){pdfComp({noAm:1,all:CMALL,ast:1});return}const tb=e.target.closest('[data-cm] button');if(tb){const o=$(tb.parentElement.dataset.cm).querySelector('[data-v="'+tb.dataset.v+'"]');if(o){const sx=m.querySelector('.cmsc').scrollLeft,sy=m.scrollTop;o.click();compM(2);m.scrollTop=sy;m.querySelector('.cmsc').scrollLeft=sx}return}if(e.target===m||e.target.closest('[data-cmx]')){m.hidden=true;document.documentElement.classList.remove('amopen')}})}
  sheetLogo('amLogo');const lg=$('amLogo').innerHTML;
  const H=[['Valor de la vivienda',mx(d.valor)],['Monto de crédito',mx(d.M)],['Enganche '+pct(d.eng,0),mx(d.valor-d.M)],['Aforo',(d.valor>0?(d.M/d.valor*100).toFixed(0):'0')+'%'],['Plazo',plazo+' años']];
  m.innerHTML=`<div class="cmbox" role="dialog" aria-label="Comparativo"><div class="cmhd"><div class="cmlg">${lg}</div><span class="cmdt">${fechaPDF()}</span></div><h3>Comparativo hipotecario${c?' · '+esc(c):''}</h3>
  ${md===2?`<div class="cmord"><div class="cmtr cmor"><span class="cmlb">Ordenar por</span><div class="tabs" data-cm="tOrden">${[['cat','CAT'],['tasa','Tasa de interés'],['pago','Pago mensual']].map(([v,t])=>`<button type="button" role="tab" data-v="${v}" aria-selected="${$('tOrden').querySelector('[data-v='+v+']').getAttribute('aria-selected')}">${t}</button>`).join('')}</div></div><div class="cmtr cmyr"><div class="tabs plazo" data-cm="tPlazo">${[...$('tPlazo').querySelectorAll('button')].map(b=>`<button type="button" role="tab" data-v="${b.dataset.v}" aria-selected="${b.getAttribute('aria-selected')}">${b.dataset.v}<small>años</small></button>`).join('')}</div></div></div>`:`<div class="cmh">${H.map(([l,v])=>`<div><small>${esc(l)}</small><b>${esc(v)}</b></div>`).join('')}</div>`}
  <div class="cmsc"><table class="cmt"><thead><tr><th class="cml"><b>${tipo==='empleado'?'Adquisición · '+esc(PROD[prod]):'Adquisición'}</b><small class="cmtp">${esc(TIPOS[tipo].n)}${d.g?' '+d.g.p+'%':''}</small></th>${rows.map(r=>{const [bn,pr]=prd(r);return `<th><b>${esc(bn)}</b>${pr?`<small>${esc(pr)}</small>`:''}</th>`}).join('')}</tr></thead>
- <tbody>${F.map(([l,f,b],k)=>`<tr class="${b?'bo':''}"><td class="cml">${esc(l)}</td>${rows.map(r=>{const v=f(r),cl=l==='Precalificación'?(v==='AUTORIZADO'?'ok':v==='—'?'':'no'):'';return `<td class="${cl}">${esc(v)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+ <tbody>${F.map(([l,f,b],k)=>`<tr class="${b?'bo':''}"><td class="cml">${esc(l)}</td>${rows.map(r=>{const v=f(r),cl=l==='Precalificación'?(v==='AUTORIZADO'?'ok':v==='—'?'':'no'):l==='Vinculación'?(v==='✓'?'ok vk':'no vk'):'';return `<td class="${cl}">${esc(v)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
  ${md===2?`<div class="cmnr"><p class="cmn">*Para tu comodidad, solo pusimos las mejores opciones.<br>*Cifras informativas, sujetas a aprobación y condiciones de cada banco. Mensualidad con seguros y comisiones; CAT sin IVA.<br>*Ingreso mínimo: ingreso bruto necesario para que la mensualidad no pase del ${ratio}% del ingreso${pg<100?' (considerando el '+pg+'% del ingreso por el giro)':''}.</p><label class="cmsw"><input type="checkbox" id="cmAll"${CMALL?' checked':''}><span class="cmtg"></span>Mostrar todos los bancos</label></div>`:''}<p class="cmn cm1n">**Para tu comodidad, solo pusimos las mejores opciones.<br>Cifras informativas, sujetas a aprobación y condiciones de cada banco. Mensualidad con seguros y comisiones; CAT sin IVA.<br>Ingreso mínimo: ingreso bruto necesario para que la mensualidad no pase del ${ratio}% del ingreso${pg<100?' (considerando el '+pg+'% del ingreso por el giro)':''}.</p>
  <div class="cmact"><span class="cmhint">Desliza la tabla a la izquierda o derecha para ver todos los bancos.</span>${md===2?'<button type="button" class="btn acc" data-cmpdf>Imprimir o enviar PDF</button>':''}<button type="button" class="btn acc" data-cmx>Cerrar</button></div></div>`;
- m.classList.toggle('cm2',md===2);if(inl){m.querySelectorAll('.cmhd,.cmbox>h3,.cmord,[data-cmx],.cmhint').forEach(x=>x.remove());return}m.hidden=false;document.documentElement.classList.add('amopen');m.scrollTop=0}
+ m.classList.toggle('cm2',md===2);if(inl){m.querySelectorAll('.cmhd,.cmbox>h3,.cmord,[data-cmx],.cmhint').forEach(x=>x.remove());const sw=m.querySelector('.cmsw');if(sw){const w=document.createElement('div');w.className='cmsws';sw.before(w);w.append(sw);w.insertAdjacentHTML('beforeend',`<label class="cmsw"><input type="checkbox" id="cmVer"${VERB?' checked':''}><span class="cmtg"></span>Botón Ver (prueba)</label>`)}if(VERB){const tb=m.querySelector('.cmt tbody');tb&&tb.insertAdjacentHTML('beforeend',`<tr class="cmvr"><td class="cml"></td>${rows.map(r=>`<td><button type="button" class="btn acc cmvb${SELB===r.id?' on':''}" data-ver="${r.id}">Ver</button></td>`).join('')}</tr>`)}return}m.hidden=false;document.documentElement.classList.add('amopen');m.scrollTop=0}
 
 
 /* ----- prueba: resultados en tabla (como PDF M2) ----- */
 var TBLV=false;
 (()=>{const box=$('cmInl'),rk=$('rank'),chk=$('tvChk');if(!box||!chk)return;$('tvSw').hidden=!MODO_PRUEBA;
  const upd=()=>{rk.hidden=TBLV;box.hidden=!TBLV;if(TBLV)compM(2,true)};
- chk.addEventListener('change',()=>{TBLV=chk.checked;upd()});
+ chk.addEventListener('change',()=>{TBLV=chk.checked;if(!TBLV){SELB=null}upd();render();updRead()});
  box.addEventListener('change',e=>{if(e.target.id==='cmAll'){CMALL=e.target.checked;compM(2,true)}});
- box.addEventListener('click',e=>{if(e.target.closest('[data-cmpdf]'))pdfComp({noAm:1,all:CMALL,ast:1})});
- new MutationObserver(()=>{if(TBLV)compM(2,true)}).observe(rk,{childList:true,subtree:true,characterData:true})})();
+ const rd=document.querySelector('.read'),home=rd&&rd.parentNode,nx=rd&&rd.nextSibling,ra=document.createElement('div');ra.id='readActs';ra.className='racts';if(rd){$('reqTop').after(ra)}
+ const updRead=()=>{if(!rd)return;const on=TBLV&&VERB;if(on){if(rd.parentNode!==box.parentNode||rd.previousElementSibling!==box)box.after(rd)}else if(rd.parentNode!==home)home.insertBefore(rd,nx);rd.classList.toggle('rdmv',on);$('reqTop').hidden=on;ra.hidden=!on;
+  if(on){const nm=$('rb').textContent,row=[...rk.querySelectorAll('.row:not(.h)')].find(r=>{const b=r.querySelector('.acts [data-b]');return b&&(SELB?b.dataset.b===SELB:true)}),acts=row&&row.querySelector('.acts');ra.innerHTML=acts?acts.innerHTML:''}};
+ ra.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;e.preventDefault();const o=rk.querySelector('.acts [data-a="'+b.dataset.a+'"][data-b="'+b.dataset.b+'"]');o&&o.click()});
+ box.addEventListener('change',e=>{if(e.target.id==='cmVer'){VERB=e.target.checked;if(!VERB)SELB=null;render();updRead()}});
+ box.addEventListener('click',e=>{if(e.target.closest('[data-cmpdf]')){pdfComp({noAm:1,all:CMALL,ast:1});return}const v=e.target.closest('[data-ver]');if(v){SELB=v.dataset.ver;render();updRead();rd&&setTimeout(()=>rd.scrollIntoView({behavior:'smooth',block:'start'}),60)}});
+ new MutationObserver(()=>{if(TBLV)compM(2,true);updRead()}).observe(rk,{childList:true,subtree:true,characterData:true})})();
 
 table();render();
 }
@@ -1450,6 +1455,14 @@ html[data-ver]:not(.prop) .read{margin-top:0!important;height:auto!important}
 .cminl{margin-top:8px}.cminl .cmbox{padding:0;max-width:none;background:none}.cminl .cmt .cml{position:static!important;box-shadow:none!important}
 .cminl .cmact{justify-content:flex-end}
 
+</style>
+<style>.cmt td.vk{font-size:17px!important;font-weight:700}</style>
+<style>
+.cmsws{display:flex;flex-direction:column;gap:8px;align-items:flex-start;flex-shrink:0}
+.cmvr td{border-bottom:0!important;background:var(--card)!important;padding:8px 6px!important}.cmvb{min-height:32px!important;padding:0 18px!important;font-size:13px!important}.cmvb.on{outline:2px solid var(--ink);outline-offset:1px}
+.racts{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:auto;padding:4px 0 2px;scrollbar-width:none}.racts::-webkit-scrollbar{display:none}.racts[hidden]{display:none}
+.racts>*{flex:0 0 auto;white-space:nowrap}.racts>:empty{display:none!important}.racts .tb,.racts button,.racts a{display:inline-flex!important;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border-radius:9px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:600;font-size:13.5px;cursor:pointer;text-decoration:none}
+.read.rdmv{margin-top:14px;max-width:none}
 </style>
 </body>
 </html>
