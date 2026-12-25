@@ -207,8 +207,8 @@ input,select,button{font:inherit;color:inherit}
       <button role="tab" data-v="10" aria-selected="false">10<span class="u"> años</span></button>
       <button role="tab" data-v="7" aria-selected="false">7<span class="u"> años</span></button>
       <button role="tab" data-v="5" aria-selected="false">5<span class="u"> años</span></button>
-    </div></div></div>
-  <div class="rank" id="rank"></div>
+    </div></div><label class="cmsw tvsw" id="tvSw"><input type="checkbox" id="tvChk"><span class="cmtg"></span>Vista tabla (prueba)</label></div>
+  <div class="rank" id="rank"></div><div id="cmInl" class="cminl cm2" hidden></div>
   <div class="actions">
     <button class="btn acc" id="editMe" type="button">Modificar mis datos</button>
     <button class="btn pri" id="copyLink" type="button">Copiar liga del ejercicio</button>
@@ -1054,10 +1054,10 @@ async function pdfComp(opt){opt=opt||{};const P0=plazo,PLS=[plazo];
 
 
 /* ----- comparativo en pantalla (PDF M): bancos en columnas, se desliza a los lados ----- */
-function compM(md){md=md||1;const d=calc(),R0=d.rows.filter(r=>r.engOk),rows=md===2&&CMALL?d.rows:(R0.length?R0:d.rows).slice(0,5),ratio=d.ratio||50,pg=d.pg||100,c=$('cliente').value.trim();
+function compM(md,inl){md=md||1;const d=calc(),R0=d.rows.filter(r=>r.engOk),rows=md===2&&CMALL?d.rows:(R0.length?R0:d.rows).slice(0,5),ratio=d.ratio||50,pg=d.pg||100,c=$('cliente').value.trim();
  const BKN={santander:'Santander',banamex:'Banamex',banorte:'Banorte',scotiabank:'Scotiabank',mifel:'Mifel',banregio:'Banregio',bxmas:'BX+',hsbc:'HSBC',afirme:'Afirme',banbajio:'BanBajío'},prd=r=>{const bn=BKN[r.bk]||r.n;return [bn,r.id==='banorte'?'HF':r.id==='scotiabank'?'Pagos Oportunos':r.n.startsWith(bn)?r.n.slice(bn.length).trim():'']};
  const F=[['Mensualidad',r=>mx(r.first1||r.men,dec(r)),1],['Tasa anual',r=>pct(r.t)],['CAT',r=>pct(r.cat,1)],['Comisión por apertura',r=>r.apOff?'$0':mx(r.ap)],['Valor avalúo',r=>avTxt(r,d.valor,0)||'—'],['Ingreso mínimo',r=>mx(Math.ceil((r.first1||r.men)*100/ratio*100/pg))],['Precalificación',r=>r.den?'DENEGADO':!r.engOk?'SIN ENGANCHE':r.ok===null?'—':r.ok?'AUTORIZADO':'DENEGADO',1],['Máximo por Inmueble',r=>mx(r.topV)],['Máximo por Ingreso',r=>d.ingreso?mx(r.maxIng):'—'],['Total a pagar',r=>mx(r.tot)]];
- let m=$('compM');if(!m){m=document.createElement('div');m.id='compM';m.className='cmw';document.body.appendChild(m);m.addEventListener('change',e=>{if(e.target.id==='cmAll'){CMALL=e.target.checked;const sy=m.scrollTop;compM(2);m.scrollTop=sy}});m.addEventListener('click',e=>{if(e.target.closest('[data-cmpdf]')){pdfComp({noAm:1,all:CMALL,ast:1});return}const tb=e.target.closest('[data-cm] button');if(tb){const o=$(tb.parentElement.dataset.cm).querySelector('[data-v="'+tb.dataset.v+'"]');if(o){const sx=m.querySelector('.cmsc').scrollLeft,sy=m.scrollTop;o.click();compM(2);m.scrollTop=sy;m.querySelector('.cmsc').scrollLeft=sx}return}if(e.target===m||e.target.closest('[data-cmx]')){m.hidden=true;document.documentElement.classList.remove('amopen')}})}
+ let m=inl?$('cmInl'):$('compM');if(!m&&!inl){m=document.createElement('div');m.id='compM';m.className='cmw';document.body.appendChild(m);m.addEventListener('change',e=>{if(e.target.id==='cmAll'){CMALL=e.target.checked;const sy=m.scrollTop;compM(2);m.scrollTop=sy}});m.addEventListener('click',e=>{if(e.target.closest('[data-cmpdf]')){pdfComp({noAm:1,all:CMALL,ast:1});return}const tb=e.target.closest('[data-cm] button');if(tb){const o=$(tb.parentElement.dataset.cm).querySelector('[data-v="'+tb.dataset.v+'"]');if(o){const sx=m.querySelector('.cmsc').scrollLeft,sy=m.scrollTop;o.click();compM(2);m.scrollTop=sy;m.querySelector('.cmsc').scrollLeft=sx}return}if(e.target===m||e.target.closest('[data-cmx]')){m.hidden=true;document.documentElement.classList.remove('amopen')}})}
  sheetLogo('amLogo');const lg=$('amLogo').innerHTML;
  const H=[['Valor de la vivienda',mx(d.valor)],['Monto de crédito',mx(d.M)],['Enganche '+pct(d.eng,0),mx(d.valor-d.M)],['Aforo',(d.valor>0?(d.M/d.valor*100).toFixed(0):'0')+'%'],['Plazo',plazo+' años']];
  m.innerHTML=`<div class="cmbox" role="dialog" aria-label="Comparativo"><div class="cmhd"><div class="cmlg">${lg}</div><span class="cmdt">${fechaPDF()}</span></div><h3>Comparativo hipotecario${c?' · '+esc(c):''}</h3>
@@ -1066,7 +1066,17 @@ function compM(md){md=md||1;const d=calc(),R0=d.rows.filter(r=>r.engOk),rows=md=
  <tbody>${F.map(([l,f,b],k)=>`<tr class="${b?'bo':''}"><td class="cml">${esc(l)}</td>${rows.map(r=>{const v=f(r),cl=l==='Precalificación'?(v==='AUTORIZADO'?'ok':v==='—'?'':'no'):'';return `<td class="${cl}">${esc(v)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
  ${md===2?`<div class="cmnr"><p class="cmn">*Para tu comodidad, solo pusimos las mejores opciones.<br>*Cifras informativas, sujetas a aprobación y condiciones de cada banco. Mensualidad con seguros y comisiones; CAT sin IVA.<br>*Ingreso mínimo: ingreso bruto necesario para que la mensualidad no pase del ${ratio}% del ingreso${pg<100?' (considerando el '+pg+'% del ingreso por el giro)':''}.</p><label class="cmsw"><input type="checkbox" id="cmAll"${CMALL?' checked':''}><span class="cmtg"></span>Mostrar todos los bancos</label></div>`:''}<p class="cmn cm1n">**Para tu comodidad, solo pusimos las mejores opciones.<br>Cifras informativas, sujetas a aprobación y condiciones de cada banco. Mensualidad con seguros y comisiones; CAT sin IVA.<br>Ingreso mínimo: ingreso bruto necesario para que la mensualidad no pase del ${ratio}% del ingreso${pg<100?' (considerando el '+pg+'% del ingreso por el giro)':''}.</p>
  <div class="cmact"><span class="cmhint">Desliza la tabla a la izquierda o derecha para ver todos los bancos.</span>${md===2?'<button type="button" class="btn acc" data-cmpdf>Imprimir o enviar PDF</button>':''}<button type="button" class="btn acc" data-cmx>Cerrar</button></div></div>`;
- m.classList.toggle('cm2',md===2);m.hidden=false;document.documentElement.classList.add('amopen');m.scrollTop=0}
+ m.classList.toggle('cm2',md===2);if(inl){m.querySelectorAll('.cmhd,.cmbox>h3,.cmord,[data-cmx],.cmhint').forEach(x=>x.remove());return}m.hidden=false;document.documentElement.classList.add('amopen');m.scrollTop=0}
+
+
+/* ----- prueba: resultados en tabla (como PDF M2) ----- */
+var TBLV=false;
+(()=>{const box=$('cmInl'),rk=$('rank'),chk=$('tvChk');if(!box||!chk)return;$('tvSw').hidden=!MODO_PRUEBA;
+ const upd=()=>{rk.hidden=TBLV;box.hidden=!TBLV;if(TBLV)compM(2,true)};
+ chk.addEventListener('change',()=>{TBLV=chk.checked;upd()});
+ box.addEventListener('change',e=>{if(e.target.id==='cmAll'){CMALL=e.target.checked;compM(2,true)}});
+ box.addEventListener('click',e=>{if(e.target.closest('[data-cmpdf]'))pdfComp({noAm:1,all:CMALL,ast:1})});
+ new MutationObserver(()=>{if(TBLV)compM(2,true)}).observe(rk,{childList:true,subtree:true,characterData:true})})();
 
 table();render();
 }
@@ -1434,5 +1444,12 @@ html[data-ver]:not(.prop) .read{margin-top:0!important;height:auto!important}
 @media(max-width:600px){.cmor .tabs button[aria-selected],.cmor .tabs button[aria-selected=true]{font-size:13.5px!important}}
 </style>
 <style>.dlg[data-a=info] #dact [data-x=tram]{order:1}.dlg[data-a=info] #dact .shpdf{order:2}.dlg[data-a=info] #dact [data-x=duda]{order:3}.dlg[data-a=info] #dact [data-x=close]{order:4}</style>
+<style>#tPlazo button:not([aria-selected=true]){color:#8c9198!important;opacity:1!important}</style>
+<style>
+.ordrow{position:relative}.tvsw{position:absolute;right:0;top:0;font-weight:600;font-size:12px}@media(max-width:600px){.tvsw{top:6px}}.tvsw[hidden]{display:none}
+.cminl{margin-top:8px}.cminl .cmbox{padding:0;max-width:none;background:none}.cminl .cmt .cml{position:static!important;box-shadow:none!important}
+.cminl .cmact{justify-content:flex-end}
+
+</style>
 </body>
 </html>
