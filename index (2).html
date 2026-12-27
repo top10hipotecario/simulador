@@ -1107,15 +1107,17 @@ var TBLV=false;
 var BIB_GH='https://top10hipotecario.github.io/simulador/biblioteca/',ASIS_H='asis-jpmzns';
 var BIB=[
  {id:'santander',n:'Santander',f:[
-  {t:'Solicitud',n:'Solicitud de crédito hipotecario',a:'santander/solicitud.pdf'},
-  {t:'Formato',n:'Autorización de consulta a Buró de Crédito',a:'santander/autorizacion_buro.pdf'},
-  {t:'Formato',n:'Formatos adicionales',a:'santander/formatos_adicionales.pdf'}],
+  {t:'Solicitud',n:'Solicitud de crédito hipotecario BHF-003 (04/2026)',a:'santander/solicitud.pdf',ll:1},
+  {t:'Formato',n:'Anexo B · Autorización para tramitación (bróker)',a:'santander/anexo_b.pdf'},
+  {t:'Formato',n:'Solicitud de avalúo',a:'santander/solicitud_avaluo.pdf'},
+  {t:'Formato',n:'Asignación de unidad de valuación',a:'santander/asignacion_unidad_valuacion.pdf',c:'Solo si el inmueble está en CDMX o Estado de México (zona metropolitana).'}],
   d:['Identificación oficial vigente (INE o pasaporte)','Acta de nacimiento','Acta de matrimonio (si es casado)','Comprobante de domicilio (máximo 2 meses)','Constancia de situación fiscal (máximo 2 meses)','Recibos de nómina o estados de cuenta (según el perfil)']},
  {id:'banorte',n:'Banorte',f:[
   {t:'Solicitud',n:'Solicitud tradicional V112026',a:'banorte/solicitud_tradicional_V112026.pdf',ll:1},
   {t:'Formato',n:'Carta de autorización',a:'banorte/carta_autorizacion.pdf'},
-  {t:'Formato',n:'Autorización de Buró de Crédito',a:'banorte/buro_de_credito.xls'},
-  {t:'Formato',n:'Formato de cotejo',a:'banorte/formato_de_cotejo.xlsx'}],
+  {t:'Formato',n:'Autorización de Buró de Crédito',a:'banorte/buro_de_credito.pdf'},
+  {t:'Formato',n:'Formato de cotejo',a:'banorte/formato_de_cotejo.pdf'},
+  {t:'Formato',n:'Asignación de unidad de valuación',a:'banorte/asignacion_unidad_valuacion.pdf',c:'Solo si el inmueble está en CDMX o Estado de México (zona metropolitana).'}],
   d:['Identificación oficial vigente (INE o pasaporte)','CURP','Acta de nacimiento','Acta de matrimonio (si es casado)','Comprobante de domicilio (máximo 2 meses)','Constancia de situación fiscal (máximo 2 meses)','Recibos de nómina o estados de cuenta (según el perfil)']},
  {id:'hsbc',n:'HSBC',f:[
   {t:'Solicitud',n:'Solicitud de crédito hipotecario',a:'hsbc/solicitud.pdf'},
@@ -1128,7 +1130,7 @@ function bibChk(f){if(BIBST[f.a]!==undefined)return;BIBST[f.a]=null;fetch(BIB_GH
 function bibDraw(){const o=$('bibOv'),b=BIB.find(x=>x.id===BIBSEL)||BIB[0];b.f.forEach(bibChk);const ok=b.f.filter(f=>BIBST[f.a]).length;
  o.innerHTML=`<div class="bibbox" role="dialog" aria-label="Biblioteca de bancos"><div class="bibhd"><div><h2>Biblioteca de bancos</h2><p>Solicitudes y formatos en blanco que usa el sistema para llenar los expedientes.</p></div><button type="button" class="btn" data-bibx>Cerrar</button></div>
  <div class="bibtabs">${BIB.map(x=>{const n=x.f.length,k=x.f.filter(f=>BIBST[f.a]).length;return `<button type="button" data-bib="${x.id}" class="${x.id===b.id?'on':''}">${esc(x.n)}${n?` <small>${k}/${n}</small>`:''}</button>`}).join('')}</div>
- <div class="bibbody"><h3>${esc(b.n)}</h3>${b.f.length?`<table class="bibt"><thead><tr><th>Formato</th><th>Tipo</th><th>Llenable</th><th>Estado</th><th></th></tr></thead><tbody>${b.f.map(f=>{const st=BIBST[f.a],u=BIB_GH+f.a;return `<tr><td><b>${esc(f.n)}</b><small>biblioteca/${esc(f.a)}</small></td><td>${f.t}</td><td>${f.ll?'<span class="bok">Sí</span>':'—'}</td><td>${st===null||st===undefined?'<span class="bmu">Revisando…</span>':st?'<span class="bok">✓ Cargado</span>':'<span class="bno">✗ Falta</span>'}</td><td>${st?`<a class="btn" href="${u}" target="_blank" rel="noopener">Ver</a> <a class="btn" href="${u}" download>Descargar</a>`:''}</td></tr>`}).join('')}</tbody></table>`:'<p class="bmu">Todavía no hay formatos registrados para este banco. Mándamelos y los agrego.</p>'}
+ <div class="bibbody"><h3>${esc(b.n)}</h3>${b.f.length?`<table class="bibt"><thead><tr><th>Formato</th><th>Tipo</th><th>Llenable</th><th>Estado</th><th></th></tr></thead><tbody>${b.f.map(f=>{const st=BIBST[f.a],u=BIB_GH+f.a;return `<tr><td><b>${esc(f.n)}</b>${f.c?`<small class="bibc">${esc(f.c)}</small>`:''}<small>biblioteca/${esc(f.a)}</small></td><td>${f.t}</td><td>${f.ll?'<span class="bok">Sí</span>':'—'}</td><td>${st===null||st===undefined?'<span class="bmu">Revisando…</span>':st?'<span class="bok">✓ Cargado</span>':'<span class="bno">✗ Falta</span>'}</td><td>${st?`<a class="btn" href="${u}" target="_blank" rel="noopener">Ver</a> <a class="btn" href="${u}" download>Descargar</a>`:''}</td></tr>`}).join('')}</tbody></table>`:'<p class="bmu">Todavía no hay formatos registrados para este banco. Mándamelos y los agrego.</p>'}
  ${b.d.length?`<h4>Documentos que pide al cliente</h4><ul class="bibd">${b.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
  <div class="bibhow"><b>Cómo agregar o cambiar un formato:</b> súbelo a tu GitHub, en la carpeta <code>biblioteca/${esc(b.id)}/</code>, con el nombre exacto que aparece debajo de cada formato. Al subirlo, aquí aparece como <b>✓ Cargado</b>.${b.f.length?` Llevas ${ok} de ${b.f.length}.`:''}</div></div></div>`;
  o.hidden=false;document.documentElement.classList.add('amopen')}
@@ -1553,7 +1555,7 @@ html[data-ver]:not(.prop) .read{margin-top:0!important;height:auto!important}
 .bibtabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 12px}.bibtabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}.bibtabs button small{color:var(--mute);font-weight:500}.bibtabs button.on{border-color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc)}
 .bibbody h3{margin:4px 0 8px;font-size:17px}.bibbody h4{margin:16px 0 6px;font-size:14px}
 .bibt{width:100%;border-collapse:collapse;font-size:13px}.bibt th{text-align:left;font-size:11.5px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--line);padding:6px}.bibt td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:middle}.bibt td small{display:block;color:var(--mute);font-size:11px;margin-top:2px}.bibt .btn{min-height:30px!important;padding:0 10px!important;font-size:12.5px!important;display:inline-flex;align-items:center;text-decoration:none}
-.bok{color:#1a7f37;font-weight:700}.bno{color:#c62828;font-weight:700}.bmu{color:var(--mute)}
+.bok{color:#1a7f37;font-weight:700}.bibt td small.bibc{color:var(--acc);font-weight:600}.bno{color:#c62828;font-weight:700}.bmu{color:var(--mute)}
 .bibd{margin:0;padding-left:18px;font-size:13px;line-height:1.6}.bibhow{margin-top:16px;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--ink) 5%,var(--card));font-size:12.5px;line-height:1.5}.bibhow code{font-size:12px}
 @media(max-width:600px){.bibt thead{display:none}.bibt tr{display:grid;grid-template-columns:1fr auto;gap:2px 8px;border-bottom:1px solid var(--line);padding:8px 0}.bibt td{border:0;padding:2px 0}.bibt td:nth-child(2),.bibt td:nth-child(3){display:none}.bibt td:last-child{grid-column:1/-1}.bibbox{padding:14px 12px}}
 </style>
