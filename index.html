@@ -1125,7 +1125,11 @@ var BIB=[
   {t:'Formato',n:'Autorización de consulta a Buró de Crédito',a:'hsbc/autorizacion_buro_hsbc.pdf'},
   {t:'Formato',n:'Formatos adicionales',a:'hsbc/formatos_adicionales_hsbc.pdf'}],
   d:['Identificación oficial vigente (INE o pasaporte)','Acta de nacimiento','Acta de matrimonio (si es casado)','Comprobante de domicilio (máximo 2 meses)','Constancia de situación fiscal (máximo 2 meses)','Recibos de nómina o estados de cuenta (según el perfil)']},
- {id:'scotiabank',n:'Scotiabank',f:[],d:[]},{id:'banamex',n:'Banamex',f:[],d:[]},{id:'mifel',n:'Mifel',f:[],d:[]},{id:'afirme',n:'Afirme',f:[],d:[]},{id:'banbajio',n:'BanBajío',f:[],d:[]},{id:'banregio',n:'Banregio',f:[],d:[]},{id:'bxmas',n:'BX+',f:[],d:[]}];
+ {id:'scotiabank',n:'Scotiabank',f:[
+  {t:'Solicitud',n:'Solicitud de crédito hipotecario CH-0526 (mayo 2026)',a:'scotiabank/solicitud_scotiabank.pdf',ll:1},
+  {t:'Formato',n:'Anexo B · Autorización para tramitación (bróker)',a:'scotiabank/anexo_b_scotiabank.pdf'},
+  {t:'Formato',n:'Carta de solicitud de unidad de valuación',a:'scotiabank/carta_unidad_valuacion_scotiabank.pdf'}],
+  d:['Identificación oficial vigente','Comprobantes de ingresos','Comprobante de domicilio a nombre del solicitante','Acta de nacimiento','Acta de matrimonio (si es casado)','Extranjeros: forma migratoria, tarjeta de residencia y pasaporte vigentes']},{id:'banamex',n:'Banamex',f:[],d:[]},{id:'mifel',n:'Mifel',f:[],d:[]},{id:'afirme',n:'Afirme',f:[],d:[]},{id:'banbajio',n:'BanBajío',f:[],d:[]},{id:'banregio',n:'Banregio',f:[],d:[]},{id:'bxmas',n:'BX+',f:[],d:[]}];
 var BIBSEL='santander',BIBST={};
 function bibChk(f){if(BIBST[f.a]!==undefined)return;BIBST[f.a]=null;fetch(BIB_GH+f.a+'?c='+Date.now(),{method:'HEAD',cache:'no-store'}).then(r=>{BIBST[f.a]=r.ok}).catch(()=>{BIBST[f.a]=false}).then(()=>{if(!$('bibOv').hidden)bibDraw()})}
 function bibDraw(){const o=$('bibOv'),b=BIB.find(x=>x.id===BIBSEL)||BIB[0];b.f.forEach(bibChk);const ok=b.f.filter(f=>BIBST[f.a]).length;
