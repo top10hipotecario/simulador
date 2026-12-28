@@ -1149,9 +1149,9 @@ addEventListener('hashchange',()=>{let h='';try{h=location.hash.slice(1)}catch(e
 
 
 /* ----- Configurar página (Top 10, super admin): pruebas locales ----- */
-(()=>{const ROLES=['Asesor','Asistente 1 (mano derecha)','Asistente 2 (ventas)','Asistente 3 (ventas)'];
+(()=>{const ROLES=['Asesor','Asistente 1 (mano derecha)','Asistente 2 (ventas)','Asistente 3 (ventas)','Mesa de Trámite'];
  let C=T10CFG||{n:'',logo:'',col:'',team:[]};C.team=C.team||[];
- const apply=()=>{let st=$('t10Css');if(!st){st=document.createElement('style');st.id='t10Css';document.head.appendChild(st)}const lum=h=>{h=(h||'').replace('#','');if(h.length!==6)return 0;const v=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255).map(c=>c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4));return .2126*v[0]+.7152*v[1]+.0722*v[2]};let css=C.col?`html[data-ver=top]{--acc:${C.col}}`:'';if(C.box){const lt=lum(C.box)>.45;css+=`html[data-ver=top] .read:not(.rdmv){background:${C.box}!important;color:${lt?'#17181a':'#fff'}!important}`}if(C.tbox){const lt=lum(C.tbox)>.45;css+=`html[data-ver=top] .read.rdmv{background:${C.tbox}!important;color:${lt?'#17181a':'#fff'}!important}html[data-ver=top] .read.rdmv .k,html[data-ver=top] .read.rdmv .big,html[data-ver=top] .read.rdmv .stats b{color:${lt?'#17181a':'#fff'}!important}`}st.textContent=css;const lg=$('t10Logo');if(lg){if(!lg.dataset.orig)lg.dataset.orig=lg.src;lg.src=C.logo||lg.dataset.orig}};apply();
+ const apply=()=>{let st=$('t10Css');if(!st){st=document.createElement('style');st.id='t10Css';document.head.appendChild(st)}const lum=h=>{h=(h||'').replace('#','');if(h.length!==6)return 0;const v=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255).map(c=>c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4));return .2126*v[0]+.7152*v[1]+.0722*v[2]};let css=C.col?`html[data-ver=top]{--acc:${C.col}}`:'';if(C.box){const lt=lum(C.box)>.45;css+=`html[data-ver=top] .read:not(.rdmv){background:${C.box}!important;color:${lt?'#17181a':'#fff'}!important}`}if(C.tbox){const lt=lum(C.tbox)>.45;css+=`html[data-ver=top] .read.rdmv{background:${C.tbox}!important;color:${lt?'#17181a':'#fff'}!important}html[data-ver=top] .read.rdmv .k,html[data-ver=top] .read.rdmv .big,html[data-ver=top] .read.rdmv .stats b{color:${lt?'#17181a':'#fff'}!important}`}const inner=(sel,c)=>{const lt=lum(c)>.45,tc=lt?'#17181a':'#fff';return `html[data-ver=top] ${sel} :is(.rxb,.verdict,#rv){background:${c}!important;border-color:transparent!important;color:${tc}!important}html[data-ver=top] ${sel} :is(.rxb,.verdict,#rv) :is(b:not(.o),span:not(.o),li,.t){color:${tc}!important}html[data-ver=top] ${sel} .rxd button:not(.on){background:${lt?'rgba(0,0,0,.25)':'rgba(255,255,255,.35)'}!important}`};if(C.ibox)css+=inner('.read:not(.rdmv)',C.ibox);if(C.itbox)css+=inner('.read.rdmv',C.itbox);st.textContent=css;const lg=$('t10Logo');if(lg){if(!lg.dataset.orig)lg.dataset.orig=lg.src;lg.src=C.logo||lg.dataset.orig}};apply();
  const img=(file,max,cb)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/webp',.85))};im.src=r.result};r.readAsDataURL(file)};
  const save=()=>{try{localStorage.setItem('t10Cfg',JSON.stringify(C))}catch(e){alertMsg('No se pudo guardar: la foto o el logo pesan mucho.');return false}apply();return true};
  const alertMsg=t=>{const m=$('cfgMsg');if(m){m.textContent=t;m.hidden=false}};
@@ -1162,6 +1162,8 @@ addEventListener('hashchange',()=>{let h='';try{h=location.hash.slice(1)}catch(e
   <label>Color principal<span class="cfgcol"><input type="color" id="cfgC" value="${C.col||'#ff4f00'}"><button type="button" class="btn" data-cfgcr>Color original</button></span></label>
   <label>Caja de resultados (versión normal)<span class="cfgcol"><input type="color" id="cfgB" value="${C.box||'#17181a'}"><button type="button" class="btn" data-cfgbr>Color original</button></span></label>
   <label>Caja de la vista tabla<span class="cfgcol"><input type="color" id="cfgT" value="${C.tbox||'#eef0f2'}"><button type="button" class="btn" data-cfgtr>Color original</button></span></label>
+  <label>Cajas internas de la caja de resultados<span class="cfgcol"><input type="color" id="cfgI" value="${C.ibox||'#2a2c30'}"><button type="button" class="btn" data-cfgir>Color original</button></span></label>
+  <label>Cajas internas de la vista tabla<span class="cfgcol"><input type="color" id="cfgIT" value="${C.itbox||'#ffffff'}"><button type="button" class="btn" data-cfgitr>Color original</button></span></label>
   <label>Logo<span class="cfglg">${C.logo?`<img src="${C.logo}" alt="">`:'<em>Logo original de Top 10</em>'}<input type="file" id="cfgL" accept="image/*" hidden><button type="button" class="btn" data-cfgl>Subir logo</button>${C.logo?'<button type="button" class="btn" data-cfglr>Quitar</button>':''}</span></label></div>
   <h3>Equipo</h3>
   <table class="bibt cfgt"><thead><tr><th>Nombre</th><th>Puesto</th><th>Teléfono</th><th>Correo</th><th>Foto</th><th></th></tr></thead><tbody>
@@ -1175,20 +1177,22 @@ addEventListener('hashchange',()=>{let h='';try{h=location.hash.slice(1)}catch(e
   o.hidden=false;document.documentElement.classList.add('amopen')};
  const read=()=>{C.n=($('cfgN')||{}).value||'';$('cfgOv').querySelectorAll('tr[data-i]').forEach(tr=>{const m=C.team[+tr.dataset.i];tr.querySelectorAll('[data-f]').forEach(x=>{m[x.dataset.f]=x.value.trim()});m.tel=(m.tel||'').replace(/\D/g,'').slice(0,10)})};
  $('cfgOpen').addEventListener('click',draw);
- $('cfgOv').addEventListener('input',e=>{const id=e.target.id;if(id==='cfgC'){C.col=e.target.value;apply()}if(id==='cfgB'){C.box=e.target.value;apply()}if(id==='cfgT'){C.tbox=e.target.value;apply()}});
+ $('cfgOv').addEventListener('input',e=>{const id=e.target.id;if(id==='cfgC'){C.col=e.target.value;apply()}if(id==='cfgB'){C.box=e.target.value;apply()}if(id==='cfgT'){C.tbox=e.target.value;apply()}if(id==='cfgI'){C.ibox=e.target.value;apply()}if(id==='cfgIT'){C.itbox=e.target.value;apply()}});
  $('cfgOv').addEventListener('change',e=>{const t=e.target;if(t.id==='cfgL'&&t.files[0]){read();img(t.files[0],700,u=>{C.logo=u;apply();draw()})}if(t.dataset.ph!==undefined&&t.files[0]){read();const i=+t.dataset.ph;img(t.files[0],320,u=>{C.team[i].foto=u;draw()})}});
  $('cfgOv').addEventListener('click',e=>{const t=e.target,o=$('cfgOv');
   if(t===o||t.closest('[data-cfgx]')){o.hidden=true;document.documentElement.classList.remove('amopen');apply();return}
   if(t.closest('[data-cfgcr]')){C.col='';apply();read();draw();return}
   if(t.closest('[data-cfgbr]')){C.box='';apply();read();draw();return}
   if(t.closest('[data-cfgtr]')){C.tbox='';apply();read();draw();return}
+  if(t.closest('[data-cfgir]')){C.ibox='';apply();read();draw();return}
+  if(t.closest('[data-cfgitr]')){C.itbox='';apply();read();draw();return}
   if(t.closest('[data-cfgl]')){$('cfgL').click();return}
   if(t.closest('[data-cfglr]')){read();C.logo='';apply();draw();return}
   const pb=t.closest('[data-phb]');if(pb){o.querySelector(`[data-ph="${pb.dataset.phb}"]`).click();return}
   if(t.closest('[data-add]')){read();C.team.push({id:'l'+Date.now().toString(36),n:'',rol:ROLES[0],tel:'',mail:'',foto:''});draw();return}
   const dl=t.closest('[data-del]');if(dl){read();C.team.splice(+dl.dataset.del,1);draw();return}
   if(t.closest('[data-cfgsv]')){read();C.team=C.team.filter(m=>m.n);if(save()){alertMsg('Guardado. Recarga la página para ver a tu equipo en el selector de asesor.');}return}
-  if(t.closest('[data-cfgcp]')){read();const out={nombre:C.n,color:C.col,caja_resultados:C.box||'',caja_tabla:C.tbox||'',logo:C.logo?'(lo mando aparte)':'',equipo:C.team.filter(m=>m.n).map(m=>({nombre:m.n,puesto:m.rol,telefono:'+52 '+m.tel,correo:m.mail,foto:m.foto?'(la mando aparte)':''}))};const txt='Configuración Top 10:\n'+JSON.stringify(out,null,1);const ok=()=>alertMsg('Copiado. Pégalo en el chat con Claude; si subiste logo o fotos, mándalas también.');try{navigator.clipboard.writeText(txt).then(ok,()=>{prompt('Copia este texto:',txt)})}catch(x){prompt('Copia este texto:',txt)}return}
+  if(t.closest('[data-cfgcp]')){read();const out={nombre:C.n,color:C.col,caja_resultados:C.box||'',caja_tabla:C.tbox||'',cajas_internas:C.ibox||'',cajas_internas_tabla:C.itbox||'',logo:C.logo?'(lo mando aparte)':'',equipo:C.team.filter(m=>m.n).map(m=>({nombre:m.n,puesto:m.rol,telefono:'+52 '+m.tel,correo:m.mail,foto:m.foto?'(la mando aparte)':''}))};const txt='Configuración Top 10:\n'+JSON.stringify(out,null,1);const ok=()=>alertMsg('Copiado. Pégalo en el chat con Claude; si subiste logo o fotos, mándalas también.');try{navigator.clipboard.writeText(txt).then(ok,()=>{prompt('Copia este texto:',txt)})}catch(x){prompt('Copia este texto:',txt)}return}
  });
 })();
 
