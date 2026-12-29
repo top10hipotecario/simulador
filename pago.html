@@ -63,7 +63,7 @@ h2{font-size:20px;margin:28px 0 10px}
 </head>
 <body>
 <div class="wrap">
-<header><img src="logo.webp" alt="Top 10 Hipotecario" width="100" height="46"><a href="https://top10hipotecario.github.io/simulador/">Ir al simulador</a></header>
+<header><img src="logo.png" alt="Top 10 Hipotecario" width="100" height="46"><a href="https://top10hipotecario.github.io/simulador/">Ir al simulador</a></header>
 
 <main id="app">
 <h1>Elige tu plan y paga en línea</h1>
@@ -142,8 +142,8 @@ if(q.get('ok')){showDone('<h2>Confirmando tu pago…</h2>');
  fetch(W+'/pago-ok'+location.search).then(r=>r.json()).then(j=>{
   if(j.estado!=='pagado'){showDone('<h2>Tu pago está en proceso</h2><p>En cuanto se confirme te escribiremos por WhatsApp. Si tienes dudas, escríbenos al 56 5688 8211.</p>');return}
   const p=j.pago||{},h=p.hasta?new Date(p.hasta+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}):'';
-  if(p.ver==='guia'&&p.token){const lk='https://top10hipotecario.github.io/simulador/?g='+p.token;
-   showDone(`<h2>¡Listo, ${p.nombre?p.nombre.split(' ')[0]:''}! Tu Guía hipotecaria está activa</h2><p>Esta es tu liga personal${h?`, vigente hasta el <b>${h}</b>`:''}. Guárdala: con ella entras al simulador desde cualquier dispositivo.</p><div class="lk"><input readonly value="${lk}" aria-label="Tu liga personal"><button type="button" id="cp">Copiar</button><a href="${lk}">Abrir simulador</a></div><p class="note">También puedes mandártela por WhatsApp para tenerla a la mano.</p>`);
+  if(p.ver==='guia'&&p.token){const lk=W+'/?g='+p.token,nm1=p.nombre?p.nombre.split(' ')[0]:'',wa='https://wa.me/?text='+encodeURIComponent('¡Hola'+(nm1?' '+nm1:'')+'! Bienvenido a tu *Guía Hipotecaria*. Disfruta la compra de tu inmueble: abre tu simulador personal'+(h?' (vigente hasta el '+h+')':'')+' y compara los 10 bancos.\n\n'+lk);
+   showDone(`<h2>¡Listo, ${p.nombre?p.nombre.split(' ')[0]:''}! Tu Guía hipotecaria está activa</h2><p>Esta es tu liga personal${h?`, vigente hasta el <b>${h}</b>`:''}. Guárdala: con ella entras al simulador desde cualquier dispositivo.</p><div class="lk"><input readonly value="${lk}" aria-label="Tu liga personal"><button type="button" id="cp">Copiar</button><a href="${wa}" target="_blank" rel="noopener">Mandar por WhatsApp</a><a href="${lk}">Abrir simulador</a></div><p class="note">Mándatela por WhatsApp para tenerla siempre a la mano.</p>`);
    $('cp').onclick=()=>{navigator.clipboard.writeText(lk).then(()=>{$('cp').textContent='Copiada'}).catch(()=>{})}}
   else showDone(`<h2>¡Pago recibido! Gracias${p.nombre?', '+p.nombre.split(' ')[0]:''}</h2><p>Tu plan para ${p.empresa?'<b>'+p.empresa.replace(/[<>]/g,'')+'</b>':'tu inmobiliaria'} ${p.asesores?'con '+p.asesores+' asesor'+(p.asesores>1?'es':''):''} está pagado${h?` hasta el <b>${h}</b>`:''}. En unos minutos te mandamos por WhatsApp la liga para entrar y dar de alta a tus asesores.</p>`)})
  .catch(()=>showDone('<h2>Recibimos tu regreso del pago</h2><p>No pudimos confirmarlo en este momento. Si ya se cobró, te escribiremos por WhatsApp; o escríbenos al 56 5688 8211.</p>'))}

@@ -1368,7 +1368,8 @@ function crmInit(){var ov=$('crmOv');if(!ov)return;
 ciudFill();ciudLoad();crmInit();if(window.__leadIn&&!ADM)setTimeout(function(){leadEv('abrio')},1500);
 
 /* ===== Acceso de la Guía con liga personal (?g=) ===== */
-async function guiaChk(){if(!GTOK)return;try{var r=await fetch(SB_URL+'/rest/v1/rpc/guia_acceso',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:GTOK})});if(!r.ok)return;var j=await r.json();var x=Array.isArray(j)?j[0]:j;if(x&&x.vigente)return;
+function guiaIni(nom){var k='t10G_'+GTOK;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}['cliente','ingreso','valor','eng'].forEach(function(id){var e=$(id);if(e)e.value=''});if(nom&&$('cliente'))$('cliente').value=String(nom).trim();var ed=$('edoInm');if(ed)ed.value='';try{render()}catch(e){}}
+async function guiaChk(){if(!GTOK)return;try{var r=await fetch(SB_URL+'/rest/v1/rpc/guia_acceso',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:GTOK})});if(!r.ok)return;var j=await r.json();var x=Array.isArray(j)?j[0]:j;if(x&&x.vigente){guiaIni(x.nombre);return}
  var ov=document.createElement('div');ov.className='bibov';ov.style.zIndex='9999';ov.innerHTML='<div class="bibbox" role="alertdialog" aria-label="Acceso vencido" style="max-width:460px"><h2>'+(x?'Tu acceso a la Guía venció':'Liga no válida')+'</h2><p class="sbp">'+(x&&x.hasta?'Tu plan estuvo vigente hasta el '+new Date(x.hasta+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})+'. ':'')+'Para seguir usando el simulador, renueva tu plan.</p><div class="sbact"><a class="btn acc" style="text-decoration:none" href="https://top10hipotecario.github.io/simulador/pago.html">Renovar mi plan</a></div></div>';document.body.appendChild(ov);document.documentElement.classList.add('amopen')}catch(e){}}
 guiaChk();
 table();render();
