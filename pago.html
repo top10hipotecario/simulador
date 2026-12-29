@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planes y pago · Top 10 Hipotecario</title>
+<meta name="description" content="Contrata la Guía hipotecaria o el simulador para inmobiliarias de Top 10 Hipotecario. Paga con tarjeta, meses sin intereses o Mercado Pago.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--acc:#ff4f00;--bg:light-dark(#fff,#111214);--card:light-dark(#f6f6f7,#1b1c1f);--ink:light-dark(#17181a,#f2f2f3);--mute:light-dark(#5d6066,#a3a6ad);--line:light-dark(#dfe1e4,#2e3035)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 18px;border-bottom:3px solid var(--acc)}
+header img{height:46px;width:auto}
+header a{color:var(--mute);font-size:14px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:26px 0 8px}
+.lead{color:var(--mute);margin:0 0 22px;max-width:60ch}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.tabs button{font:inherit;font-weight:600;padding:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer;text-align:left}
+.tabs button small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.tabs button[aria-pressed=true]{border-color:var(--acc);background:light-dark(#fff3ec,#2a1a12)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.plan{position:relative;border:2px solid var(--line);border-radius:12px;padding:18px;cursor:pointer;background:var(--bg)}
+.plan input{position:absolute;opacity:0}
+.plan:has(input:checked){border-color:var(--acc)}
+.plan:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+.plan b{display:block;font-size:17px}
+.plan .p{font-size:34px;font-weight:700;margin:6px 0 2px}
+.plan .p small{font-size:15px;font-weight:500;color:var(--mute)}
+.plan ul{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:14px}
+.tag{display:inline-block;background:var(--acc);color:#fff;font-size:12px;font-weight:600;border-radius:20px;padding:2px 9px;margin-left:6px}
+.ases{display:flex;align-items:center;gap:12px;margin:0 0 16px;flex-wrap:wrap}
+.ases label{font-weight:600}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.step button{font:inherit;font-size:20px;width:44px;height:44px;border:0;background:var(--card);color:var(--ink);cursor:pointer}
+.step input{width:64px;height:44px;border:0;text-align:center;font:inherit;font-size:18px;font-weight:600;background:var(--bg);color:var(--ink)}
+.ases small{color:var(--mute)}
+h2{font-size:20px;margin:28px 0 10px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--mute)}
+.form input{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.form input:focus-visible,.pay button:focus-visible,.tabs button:focus-visible,.step button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sum{margin:22px 0 12px;padding:16px;border-radius:12px;background:var(--card);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.sum b{font-size:26px}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay button{font:inherit;font-weight:600;font-size:16px;min-height:52px;border-radius:10px;cursor:pointer;border:2px solid var(--acc)}
+.pay .st{background:var(--acc);color:#fff}
+.pay .mp{background:transparent;color:var(--ink)}
+.pay button:disabled{opacity:.6;cursor:wait}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.msg{margin-top:12px;font-size:15px}
+.msg.err{color:#c62828}
+.done{border:2px solid var(--acc);border-radius:14px;padding:22px;margin-top:24px}
+.done h2{margin-top:0}
+.lk{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lk input{flex:1 1 260px;font:inherit;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.lk button,.lk a{font:inherit;font-weight:600;padding:10px 16px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer;text-decoration:none}
+@media(max-width:600px){.form,.pay{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="logo.webp" alt="Top 10 Hipotecario" width="100" height="46"><a href="https://top10hipotecario.github.io/simulador/">Ir al simulador</a></header>
+
+<main id="app">
+<h1>Elige tu plan y paga en línea</h1>
+<p class="lead">Pago seguro con tarjeta de crédito o débito, meses sin intereses en planes seleccionados, o con Mercado Pago (tarjeta, efectivo, SPEI o meses sin tarjeta).</p>
+
+<div class="tabs" role="group" aria-label="Versión">
+  <button type="button" data-v="guia" aria-pressed="true">Guía hipotecaria<small>Para comprar tu casa o terreno</small></button>
+  <button type="button" data-v="inmo" aria-pressed="false">Inmobiliarias<small>Desarrolladores, inmobiliarias y asesores</small></button>
+</div>
+
+<div id="asesBox" class="ases" hidden>
+  <label for="ases">Número de asesores</label>
+  <span class="step"><button type="button" data-d="-1" aria-label="Menos asesores">−</button><input id="ases" type="number" min="1" max="200" value="1" inputmode="numeric"><button type="button" data-d="1" aria-label="Más asesores">+</button></span>
+  <small>Cada asesor tiene su propia clave.</small>
+</div>
+
+<div class="plans" id="plans"></div>
+
+<h2>Tus datos</h2>
+<div class="form">
+  <label>Nombre completo<input id="nom" autocomplete="name" required></label>
+  <label>Correo electrónico<input id="mail" type="email" autocomplete="email" required></label>
+  <label>WhatsApp (10 dígitos)<input id="tel" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national"></label>
+  <label id="empL" hidden>Nombre de la inmobiliaria o desarrollo<input id="emp" autocomplete="organization"></label>
+</div>
+
+<div class="sum"><span id="sumTxt"></span><b id="sumAmt"></b></div>
+<div class="pay">
+  <button type="button" class="st" data-m="stripe">Pagar con tarjeta</button>
+  <button type="button" class="mp" data-m="mp">Pagar con Mercado Pago</button>
+</div>
+<p class="note" id="msiNote"></p>
+<p class="msg" id="msg" role="status"></p>
+</main>
+</div>
+
+<script>
+{
+const W='https://throbbing-fog-4442top10.cdts79.workers.dev';
+const $=i=>document.getElementById(i);
+const mx=n=>'$'+n.toLocaleString('es-MX');
+const pInmo=n=>[0,750,1400,1950,2000][n]||2000+500*(n-4);
+let V='guia',P='1m';
+const plans=()=>{const n=Math.max(1,Math.min(200,parseInt($('ases').value,10)||1)),m=pInmo(n);
+ return V==='guia'?[
+  {id:'1m',t:'1 mes',p:499,s:'pago único',l:['Simulador completo para hacer tus propios ejercicios','Comparativo de los 10 bancos']},
+  {id:'3m',t:'3 meses',p:999,s:'pago único',tag:'3 meses sin intereses',l:['Ahorras $498 contra 3 pagos de un mes','Hasta 3 meses sin intereses con tarjeta de crédito']}]
+ :[
+  {id:'mensual',t:'Mensual',p:m,s:'al mes',l:['Se cobra automáticamente cada mes con tarjeta','Tu logo y nombre en el simulador','Base de clientes y expedientes']},
+  {id:'anual',t:'Anual',p:m*11,s:'al año',tag:'1 mes gratis',l:['12 meses por el precio de 11','Hasta 6 meses sin intereses con tarjeta de crédito']}]};
+const draw=()=>{const L=plans();if(!L.find(x=>x.id===P))P=L[0].id;
+ $('plans').innerHTML=L.map(x=>`<label class="plan"><input type="radio" name="plan" value="${x.id}"${x.id===P?' checked':''}><b>${x.t}${x.tag?`<span class="tag">${x.tag}</span>`:''}</b><div class="p">${mx(x.p)} <small>${x.s}</small></div><ul>${x.l.map(i=>`<li>${i}</li>`).join('')}</ul></label>`).join('');
+ const c=L.find(x=>x.id===P),n=parseInt($('ases').value,10)||1;
+ $('sumTxt').textContent=(V==='guia'?'Guía hipotecaria · ':'Inmobiliarias · '+n+' asesor'+(n>1?'es':'')+' · ')+c.t;
+ $('sumAmt').textContent=mx(c.p)+' MXN';
+ $('msiNote').textContent=P==='3m'?'Con tarjeta de crédito mexicana puedes elegir 3 meses sin intereses en la pantalla de pago.':P==='anual'?'Con tarjeta de crédito mexicana puedes elegir hasta 6 meses sin intereses en la pantalla de pago.':P==='mensual'?'El plan mensual se renueva solo cada mes; lo puedes cancelar cuando quieras.':'';
+ $('asesBox').hidden=V!=='inmo';$('empL').hidden=V!=='inmo'};
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;V=b.dataset.v;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));P=V==='guia'?'1m':'mensual';draw()});
+$('plans').addEventListener('change',e=>{if(e.target.name==='plan'){P=e.target.value;draw()}});
+$('asesBox').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const i=$('ases');i.value=Math.max(1,Math.min(200,(parseInt(i.value,10)||1)+(+b.dataset.d)));draw()});
+$('ases').addEventListener('input',draw);
+document.querySelector('.pay').addEventListener('click',async e=>{const b=e.target.closest('[data-m]');if(!b)return;const msg=$('msg');msg.className='msg';
+ const d={ver:V,plan:P,asesores:$('ases').value,metodo:b.dataset.m,nombre:$('nom').value.trim(),email:$('mail').value.trim(),tel:$('tel').value.trim(),empresa:$('emp').value.trim()};
+ if(!d.nombre){msg.className='msg err';msg.textContent='Escribe tu nombre.';$('nom').focus();return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){msg.className='msg err';msg.textContent='Escribe un correo válido.';$('mail').focus();return}
+ if(V==='inmo'&&!d.empresa){msg.className='msg err';msg.textContent='Escribe el nombre de la inmobiliaria.';$('emp').focus();return}
+ document.querySelectorAll('.pay button').forEach(x=>x.disabled=true);msg.textContent='Abriendo el pago seguro…';
+ try{const r=await fetch(W+'/pago',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});const j=await r.json().catch(()=>({}));if(!r.ok||!j.url)throw new Error(j.error||'No se pudo abrir el pago');location.href=j.url}
+ catch(x){msg.className='msg err';msg.textContent=x.message+'. Intenta de nuevo o escríbenos por WhatsApp al 56 5688 8211.';document.querySelectorAll('.pay button').forEach(y=>y.disabled=false)}});
+/* regreso del pago */
+const q=new URLSearchParams(location.search);
+const showDone=h=>{$('app').innerHTML=`<div class="done">${h}</div>`};
+if(q.get('cancelado')){$('msg').className='msg err';$('msg').textContent='Cancelaste el pago. Puedes intentarlo de nuevo cuando quieras.'}
+if(q.get('pendiente'))showDone('<h2>Tu pago está en proceso</h2><p>Si pagaste en efectivo o por transferencia, se confirmará en cuanto Mercado Pago lo reciba. Te escribiremos por WhatsApp.</p>');
+if(q.get('ok')){showDone('<h2>Confirmando tu pago…</h2>');
+ fetch(W+'/pago-ok'+location.search).then(r=>r.json()).then(j=>{
+  if(j.estado!=='pagado'){showDone('<h2>Tu pago está en proceso</h2><p>En cuanto se confirme te escribiremos por WhatsApp. Si tienes dudas, escríbenos al 56 5688 8211.</p>');return}
+  const p=j.pago||{},h=p.hasta?new Date(p.hasta+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}):'';
+  if(p.ver==='guia'&&p.token){const lk='https://top10hipotecario.github.io/simulador/?g='+p.token;
+   showDone(`<h2>¡Listo, ${p.nombre?p.nombre.split(' ')[0]:''}! Tu Guía hipotecaria está activa</h2><p>Esta es tu liga personal${h?`, vigente hasta el <b>${h}</b>`:''}. Guárdala: con ella entras al simulador desde cualquier dispositivo.</p><div class="lk"><input readonly value="${lk}" aria-label="Tu liga personal"><button type="button" id="cp">Copiar</button><a href="${lk}">Abrir simulador</a></div><p class="note">También puedes mandártela por WhatsApp para tenerla a la mano.</p>`);
+   $('cp').onclick=()=>{navigator.clipboard.writeText(lk).then(()=>{$('cp').textContent='Copiada'}).catch(()=>{})}}
+  else showDone(`<h2>¡Pago recibido! Gracias${p.nombre?', '+p.nombre.split(' ')[0]:''}</h2><p>Tu plan para ${p.empresa?'<b>'+p.empresa.replace(/[<>]/g,'')+'</b>':'tu inmobiliaria'} ${p.asesores?'con '+p.asesores+' asesor'+(p.asesores>1?'es':''):''} está pagado${h?` hasta el <b>${h}</b>`:''}. En unos minutos te mandamos por WhatsApp la liga para entrar y dar de alta a tus asesores.</p>`)})
+ .catch(()=>showDone('<h2>Recibimos tu regreso del pago</h2><p>No pudimos confirmarlo en este momento. Si ya se cobró, te escribiremos por WhatsApp; o escríbenos al 56 5688 8211.</p>'))}
+draw();
+}
+</script>
+</body>
+</html>
