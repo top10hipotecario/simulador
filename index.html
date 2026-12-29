@@ -511,10 +511,11 @@ function t10UI(){const d=document.documentElement,sel=$('t10Sel');if(sel&&!sel.o
 const PROD={trad:'Bancario tradicional',apoyo:'Apoyo Infonavit',cofi:'Cofinavit'};
 const aforo=(id,inf)=>id==='banamex'?(inf?80:85):id==='mifel'?(inf?97:90):(inf?95:90);
 let B=JSON.parse(JSON.stringify(REF)),orden='pago',plazo=20,tipo='empleado',prod='trad',amBank=null;
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.b){s.b.forEach(x=>{const o=B.find(y=>y.id===x.id);if(o){const r=REF.find(y=>y.id===x.id)||{};['t','ap','v','d','adm'].forEach(k=>{if(x[k]!==undefined&&('ref_'+k in x)&&JSON.stringify(x['ref_'+k])===JSON.stringify(r[k]))o[k]=x[k]});o.apOff=!!x.apOff}});FIELDS.forEach(k=>{if(s[k]!=null)document.getElementById(k).value=s[k]});if(s.orden)orden=s.orden;if(s.plazo)plazo=s.plazo;if(TIPOS[s.tipo])tipo=s.tipo;if(PROD[s.prod])prod=s.prod;if(s.dest!=null)document.getElementById('dest').value=s.dest}}catch(e){}
+var GTOK=(new URLSearchParams(location.search).get('g')||'').toLowerCase().replace(/[^0-9a-z]/g,'').slice(0,20),GNEW=false;if(GTOK){try{GNEW=!localStorage.getItem('t10G_'+GTOK)}catch(e){GNEW=true}}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.b){s.b.forEach(x=>{const o=B.find(y=>y.id===x.id);if(o){const r=REF.find(y=>y.id===x.id)||{};['t','ap','v','d','adm'].forEach(k=>{if(x[k]!==undefined&&('ref_'+k in x)&&JSON.stringify(x['ref_'+k])===JSON.stringify(r[k]))o[k]=x[k]});o.apOff=!!x.apOff}});if(!GNEW){FIELDS.forEach(k=>{if(s[k]!=null)document.getElementById(k).value=s[k]});if(s.orden)orden=s.orden;if(s.plazo)plazo=s.plazo;if(TIPOS[s.tipo])tipo=s.tipo;if(PROD[s.prod])prod=s.prod;if(s.dest!=null)document.getElementById('dest').value=s.dest}}}catch(e){}
 const $=id=>document.getElementById(id);
 let VER='top';try{const v=localStorage.getItem('simVer');if(['guia','inmo','top'].includes(v))VER=v}catch(e){}
-var GTOK=(new URLSearchParams(location.search).get('g')||'').toLowerCase().replace(/[^0-9a-z]/g,'').slice(0,20);if(GTOK)VER='guia';
+if(GTOK)VER='guia';
 let BTN_DOCS='Tramitar';let LB=null,SBS=null,EMP=null,ASE=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>{const x=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(x)?x:0};
@@ -1368,10 +1369,10 @@ function crmInit(){var ov=$('crmOv');if(!ov)return;
 ciudFill();ciudLoad();crmInit();if(window.__leadIn&&!ADM)setTimeout(function(){leadEv('abrio')},1500);
 
 /* ===== Acceso de la Guía con liga personal (?g=) ===== */
-function guiaIni(nom){var k='t10G_'+GTOK;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}['cliente','ingreso','valor','eng'].forEach(function(id){var e=$(id);if(e)e.value=''});if(nom&&$('cliente'))$('cliente').value=String(nom).trim();var ed=$('edoInm');if(ed)ed.value='';try{render()}catch(e){}}
-async function guiaChk(){if(!GTOK)return;try{var r=await fetch(SB_URL+'/rest/v1/rpc/guia_acceso',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:GTOK})});if(!r.ok)return;var j=await r.json();var x=Array.isArray(j)?j[0]:j;if(x&&x.vigente){guiaIni(x.nombre);return}
+function guiaIni(){if(!GNEW)return;try{localStorage.setItem('t10G_'+GTOK,'1')}catch(e){}var nm=(new URLSearchParams(location.search).get('n')||'').replace(/[<>]/g,'').trim().slice(0,100);['cliente','ingreso','valor','eng'].forEach(function(id){var e=$(id);if(e)e.value=''});if(nm&&$('cliente'))$('cliente').value=nm.toUpperCase();var ed=$('edoInm');if(ed)ed.value='';try{render()}catch(e){}}
+async function guiaChk(){if(!GTOK)return;try{var r=await fetch(SB_URL+'/rest/v1/rpc/guia_acceso',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:GTOK})});if(!r.ok)return;var j=await r.json();var x=Array.isArray(j)?j[0]:j;if(x&&x.vigente){if(x.nombre&&$('cliente')&&!$('cliente').value.trim()){$('cliente').value=String(x.nombre).toUpperCase();try{render()}catch(e){}}return}
  var ov=document.createElement('div');ov.className='bibov';ov.style.zIndex='9999';ov.innerHTML='<div class="bibbox" role="alertdialog" aria-label="Acceso vencido" style="max-width:460px"><h2>'+(x?'Tu acceso a la Guía venció':'Liga no válida')+'</h2><p class="sbp">'+(x&&x.hasta?'Tu plan estuvo vigente hasta el '+new Date(x.hasta+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})+'. ':'')+'Para seguir usando el simulador, renueva tu plan.</p><div class="sbact"><a class="btn acc" style="text-decoration:none" href="https://top10hipotecario.github.io/simulador/pago.html">Renovar mi plan</a></div></div>';document.body.appendChild(ov);document.documentElement.classList.add('amopen')}catch(e){}}
-guiaChk();
+guiaIni();guiaChk();
 table();render();
 }
 
