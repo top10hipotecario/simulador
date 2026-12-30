@@ -14,9 +14,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-u
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 18px;border-bottom:3px solid var(--acc)}
-header img{height:46px;width:auto}.brand{display:flex;flex-direction:column;gap:4px}.slogan{font-size:13px;font-weight:500;color:var(--mute)}
+header img{height:46px;width:auto}.brand{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.slogan{font-size:13px;font-weight:500;color:var(--mute)}
 header a{color:var(--mute);font-size:14px}
-h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:26px 0 8px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:26px 0 8px}h1.jus{text-align:justify}.subt{font-size:clamp(18px,3vw,22px);font-weight:600;color:var(--acc,#ff5a00);margin:0 0 10px}
 .lead{color:var(--mute);margin:0 0 22px;max-width:60ch}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
 .tabs button{font:inherit;font-weight:600;padding:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer;text-align:left}
@@ -108,13 +108,13 @@ const mx=n=>'$'+n.toLocaleString('es-MX');
 const pInmo=n=>[0,750,1400,1950,2000][n]||2000+500*(n-4);
 const FIJO=/inmobiliarias/.test(location.pathname)?'inmo':'guia';let V=FIJO,P=FIJO==='inmo'?'mensual':'1m';
 document.querySelector('.tabs').hidden=true;
-if(FIJO==='inmo'){document.title='Simulador para inmobiliarias · Top 10 Hipotecario';$('h1').textContent='Simulador para desarrolladores, inmobiliarias y asesores';$('lead').textContent='Tu logo y tu nombre en el simulador, una clave para cada asesor y la base de tus clientes con sus documentos. Paga con tarjeta o con Mercado Pago.'}else{$('h1').textContent='Contrata tu Guía hipotecaria';$('lead').textContent='Simula y compara los 10 bancos para comprar tu casa o terreno. Paga con tarjeta, meses sin intereses o con Mercado Pago (tarjeta, efectivo, SPEI o meses sin tarjeta).'}
+if(FIJO==='inmo'){document.title='Simulador para inmobiliarias · Top 10 Hipotecario';$('h1').textContent='¡Califica a tus clientes, asegura la mejor hipoteca y llena todos los documentos automáticamente en un minuto!';$('h1').classList.add('jus');$('h1').insertAdjacentHTML('afterend','<p class="subt">Simulador de crédito</p>');$('lead').textContent='Tu logo y tu nombre en el simulador, una clave para cada asesor y la base de tus clientes con sus documentos. Paga con tarjeta o con Mercado Pago.'}else{$('h1').textContent='Contrata tu Guía hipotecaria';$('lead').textContent='Simula y compara los 10 bancos para comprar tu casa o terreno. Paga con tarjeta, meses sin intereses o con Mercado Pago (tarjeta, efectivo, SPEI o meses sin tarjeta).'}
 const plans=()=>{const n=Math.max(1,Math.min(200,parseInt($('ases').value,10)||1)),m=pInmo(n);
  return V==='guia'?[
   {id:'1m',t:'1 mes',p:499,s:'pago único',l:['Simula tu crédito las veces que quieras','Mejor CAT','Mejor tasa','Mejor pago mensual','Mejor pago total','Sigue el proceso de escrituras paso a paso','Sube tus documentos en un solo lugar','Llena automáticamente la solicitud y todos los formatos del banco']},
   {id:'3m',t:'3 meses',p:999,s:'pago único',tag:'3 meses sin intereses',l:['Ahorras $498 contra 3 pagos de un mes','Hasta 3 meses sin intereses con tarjeta de crédito']}]
  :[
-  {id:'mensual',t:'Mensual',p:m,s:'al mes',l:['Simula tu crédito las veces que quieras','Mejor CAT','Mejor tasa','Mejor pago mensual','Mejor pago total','Sigue el proceso de escrituras paso a paso','Sube tus documentos en un solo lugar','Llena automáticamente la solicitud y todos los formatos del banco','Se cobra automáticamente cada mes con tarjeta','Tu logo y nombre en el simulador','Base de clientes y expedientes']},
+  {id:'mensual',t:'Mensual',p:m,s:'al mes',l:['Califica al cliente inmediatamente','Capacidad de pago','Encuentra el mejor banco','El mejor CAT','La mejor tasa','Mejor pago mensual','Mejor pago total','Sigue el proceso de escrituras paso a paso','Llena automáticamente la solicitud y todos los formatos del banco','Se cobra automáticamente cada mes con tarjeta','Tu logo y nombre en el simulador','Base de clientes y expedientes']},
   {id:'anual',t:'Anual',p:m*11,s:'al año',tag:'1 mes gratis',l:['12 meses por el precio de 11','Hasta 6 meses sin intereses con tarjeta de crédito']}]};
 const draw=()=>{const L=plans();if(!L.find(x=>x.id===P))P=L[0].id;
  $('plans').innerHTML=L.map(x=>`<label class="plan"><input type="radio" name="plan" value="${x.id}"${x.id===P?' checked':''}><b>${x.t}${x.tag?`<span class="tag">${x.tag}</span>`:''}</b><div class="p">${mx(x.p)} <small>${x.s}</small></div><ul>${x.l.map(i=>`<li>${i}</li>`).join('')}</ul></label>`).join('');
