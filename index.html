@@ -1388,6 +1388,15 @@ function asrEnvios(l){l=(l||[]).filter(x=>x&&x.n);let ov=$('envOv');if(!ov){ov=d
 
 var cfSaveB=$('cfSave');if(cfSaveB)cfSaveB.onclick=async()=>{const msg=$('cfSaveM'),cfg=$('brandCfg');let ok=true;if(typeof EMP!=='undefined'&&EMP&&document.documentElement.classList.contains('own')){cfSaveB.disabled=true;msg.textContent='Guardando…';ok=await ownSave();cfSaveB.disabled=false}if(ok===false){msg.textContent=($('sbSt')||{}).textContent||'No se pudo guardar.';return}msg.textContent='';if(cfg){cfg.open=false;cfg.scrollIntoView({block:'nearest',behavior:'smooth'})}};
 
+
+/* ----- documentos y cuestionario guardados en este aparato (IndexedDB) ----- */
+var DKEY='dc_'+(GTOK||(typeof LEAD!=='undefined'&&LEAD)||'local'),DSIG='',DDB=null;
+function dOpen(){return new Promise((ok,no)=>{try{const r=indexedDB.open('t10docs',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
+function dSig(){let n=0;for(const k in UP)n+=k+':'+UP[k].map(f=>f.name+f.size).join(',')+';';return n+'|'+JSON.stringify(QA)+'|'+SENT1+'|'+CONY[1]+CONY[2]}
+async function dSave(){try{const g=dSig();if(g===DSIG)return;DSIG=g;DDB=DDB||await dOpen();const up={};for(const k in UP)up[k]=UP[k].slice();DDB.transaction('kv','readwrite').objectStore('kv').put({up,qa:Object.assign({},QA),sent1:SENT1,cony:{1:CONY[1],2:CONY[2]},t:Date.now()},DKEY)}catch(e){}}
+async function dLoad(){try{DDB=DDB||await dOpen();const v=await new Promise(ok=>{const r=DDB.transaction('kv').objectStore('kv').get(DKEY);r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)});if(!v){DSIG=dSig();return}if(v.up)for(const k in v.up)if(v.up[k]&&v.up[k].length)UP[k]=v.up[k];if(v.qa)Object.assign(QA,v.qa);if(v.sent1)SENT1=true;if(v.cony){CONY[1]=v.cony[1]||0;CONY[2]=v.cony[2]||0}DSIG=dSig();if($('dlg')&&$('dlg').open&&typeof refreshDocs==='function')refreshDocs()}catch(e){}}
+if(window.indexedDB){if(GNEW){DSIG=''}dLoad().finally(()=>setInterval(dSave,2000))}
+
 table();render();
 }
 
